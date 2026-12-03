@@ -2150,7 +2150,7 @@ function createHistoIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
-/* 🧬 バイオ・ロジカ 公式アイコン生成（icon.html準拠） */
+/* 🧬 バイオ・ロジカ 公式アイコン生成（iPhone/PC全機種対応ベクター描画） */
 function createBioIconDataUrl() {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 512;
@@ -2175,14 +2175,73 @@ function createBioIconDataUrl() {
   ctx.fillStyle = glossGrad;
   ctx.fillRect(0, 0, W, H * 0.45);
 
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = '580px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-  ctx.shadowColor = 'rgba(4, 47, 46, 0.45)';
-  ctx.shadowBlur = 28;
+  ctx.save();
+  ctx.translate(512, 512);
+  ctx.rotate(-35 * Math.PI / 180);
+  ctx.translate(-512, -512);
+
+  ctx.shadowColor = 'rgba(4, 47, 46, 0.42)';
+  ctx.shadowBlur = 22;
   ctx.shadowOffsetX = 4;
-  ctx.shadowOffsetY = 16;
-  ctx.fillText('🧬', W / 2, H / 2 + 24);
+  ctx.shadowOffsetY = 14;
+
+  // 塩基対ラダー（6本）
+  const rungs = [
+    [440, 260, 500, 260, '#fb7185', 584, 260, '#38bdf8'],
+    [390, 360, 480, 360, '#fb7185', 634, 360, '#38bdf8'],
+    [420, 460, 512, 460, '#fb7185', 604, 460, '#38bdf8'],
+    [440, 560, 512, 560, '#38bdf8', 584, 560, '#fb7185'],
+    [390, 660, 512, 660, '#38bdf8', 634, 660, '#fb7185'],
+    [440, 760, 512, 760, '#38bdf8', 584, 760, '#fb7185']
+  ];
+  ctx.lineWidth = 28;
+  ctx.lineCap = 'round';
+  rungs.forEach(([x1, y1, mx, my, c1, x2, y2, c2]) => {
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(mx, my);
+    ctx.strokeStyle = c1; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(x2, y2);
+    ctx.strokeStyle = c2; ctx.stroke();
+  });
+
+  // 背面ストランド（ピンク〜ローズ）
+  const pinkGrad = ctx.createLinearGradient(360, 200, 660, 820);
+  pinkGrad.addColorStop(0.0, '#fda4af');
+  pinkGrad.addColorStop(0.5, '#f43f5e');
+  pinkGrad.addColorStop(1.0, '#be123c');
+  ctx.beginPath();
+  ctx.moveTo(584, 210);
+  ctx.bezierCurveTo(665, 355, 665, 440, 512, 512);
+  ctx.bezierCurveTo(360, 584, 360, 680, 440, 814);
+  ctx.strokeStyle = pinkGrad;
+  ctx.lineWidth = 52;
+  ctx.stroke();
+
+  // 前面ストランド（スカイブルー）
+  const blueGrad = ctx.createLinearGradient(360, 200, 660, 820);
+  blueGrad.addColorStop(0.0, '#bae6fd');
+  blueGrad.addColorStop(0.5, '#38bdf8');
+  blueGrad.addColorStop(1.0, '#0284c7');
+  ctx.beginPath();
+  ctx.moveTo(440, 210);
+  ctx.bezierCurveTo(360, 340, 360, 440, 512, 512);
+  ctx.bezierCurveTo(665, 584, 665, 680, 584, 814);
+  ctx.strokeStyle = blueGrad;
+  ctx.lineWidth = 52;
+  ctx.stroke();
+
+  // 前面ストランドのハイライト
+  ctx.shadowColor = 'transparent';
+  ctx.beginPath();
+  ctx.moveTo(440, 210);
+  ctx.bezierCurveTo(360, 340, 360, 440, 512, 512);
+  ctx.bezierCurveTo(665, 584, 665, 680, 584, 814);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+  ctx.lineWidth = 12;
+  ctx.stroke();
+  ctx.restore();
+
+  drawSparkle(ctx, 225, 235, 26, 'rgba(255, 255, 255, 0.9)');
+  drawSparkle(ctx, 800, 780, 24, 'rgba(186, 230, 253, 0.9)');
   ctx.restore();
   return c.toDataURL('image/png');
 }
