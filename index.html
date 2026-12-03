@@ -1732,6 +1732,51 @@ function createPortalIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* 🧬 バイオ・ロジカ アイコン生成 */
+function createBioIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  const W = 512, H = 512, R = 112;
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0.0, '#0284c7'); bg.addColorStop(0.3, '#0ea5e9');
+  bg.addColorStop(0.7, '#0d9488'); bg.addColorStop(1.0, '#059669');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const gloss = ctx.createLinearGradient(0, 0, 0, H * 0.45);
+  gloss.addColorStop(0.0, 'rgba(255,255,255,0.16)'); gloss.addColorStop(1.0, 'rgba(255,255,255,0)');
+  ctx.fillStyle = gloss; ctx.fillRect(0, 0, W, H * 0.45);
+  ctx.save();
+  ctx.translate(256, 256); ctx.rotate(35 * Math.PI / 180); ctx.translate(-256, -256);
+  ctx.shadowColor = 'rgba(4, 47, 46, 0.45)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 8;
+  const bars = [
+    [220,130,250,'#f43f5e'],[250,130,292,'#38bdf8'],
+    [195,180,240,'#f43f5e'],[240,180,317,'#38bdf8'],
+    [210,230,256,'#f43f5e'],[256,230,302,'#38bdf8'],
+    [220,280,256,'#38bdf8'],[256,280,292,'#f43f5e'],
+    [195,330,256,'#38bdf8'],[256,330,317,'#f43f5e'],
+    [220,380,256,'#38bdf8'],[256,380,292,'#f43f5e']
+  ];
+  ctx.lineCap = 'round'; ctx.lineWidth = 14;
+  bars.forEach(([x1, y, x2, col]) => {
+    ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+  });
+  ctx.lineWidth = 26;
+  ctx.strokeStyle = '#f43f5e';
+  ctx.beginPath(); ctx.moveTo(292, 110);
+  ctx.bezierCurveTo(330, 180, 330, 220, 256, 256);
+  ctx.bezierCurveTo(182, 292, 182, 340, 220, 402); ctx.stroke();
+  ctx.strokeStyle = '#38bdf8';
+  ctx.beginPath(); ctx.moveTo(220, 110);
+  ctx.bezierCurveTo(182, 170, 182, 220, 256, 256);
+  ctx.bezierCurveTo(330, 292, 330, 340, 292, 402); ctx.stroke();
+  ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* 🔬 ラボ・ロジカ アイコン生成 */
 function createLabIconDataUrl() {
   const c = document.createElement('canvas');
