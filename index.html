@@ -9,6 +9,12 @@
 <meta property="og:title" content="LOGICA PORTAL（ロジカ・ポータル）公式サイト">
 <meta property="og:description" content="あそべ、理系脳。きわめろ、ロジック。バイオ・ロジカ、ラボ・ロジカ、バトル・ロジカ、カジノ・ロジカの4大Webゲーム総合ポータル！">
 <meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/png" href="logica-portal-icon-1024x1024.png">
+<link rel="apple-touch-icon" sizes="180x180" href="logica-portal-icon-1024x1024.png">
+<link rel="apple-touch-icon-precomposed" href="logica-portal-icon-1024x1024.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LOGICA PORTAL">
 <style>
   :root {
     --bg-sky: #f0f9ff;
@@ -963,6 +969,7 @@
       <li><a href="#ecosystem">繋がる仕組み</a></li>
       <li><a href="#news">最新ニュース</a></li>
       <li><a href="#policy">安心設計</a></li>
+      <li><a href="#" onclick="logicaForceReload(); return false;">🔄 更新</a></li>
       <li><a href="https://www.tiktok.com/@logica_apps" target="_blank" rel="noopener noreferrer" class="btn-nav-tiktok">🎵 TikTok</a></li>
     </ul>
   </div>
@@ -972,6 +979,7 @@
     <a href="#news">📢 最新ニュース</a>
     <a href="#tiktok">🎵 TikTok</a>
     <a href="#policy">🛡️ 安心設計</a>
+    <a href="#" onclick="logicaForceReload(); return false;">🔄 更新</a>
   </nav>
 </header>
 
@@ -987,42 +995,7 @@
       <div class="hero-icons-stage" id="heroOrbitStage">
         <div class="orbit-ring"></div>
         <div class="hero-center-icon" title="LOGICA PORTAL"><img id="heroPortalIcon" alt="LOGICA PORTAL"></div>
-        <a href="#card-bio" class="hero-mini-icon orbit-sat" title="バイオ・ロジカ">
-          <!-- バイオ・ロジカ 公式SVGアイコン -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-            <defs>
-              <linearGradient id="heroBioBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#0284c7"/><stop offset="30%" stop-color="#0ea5e9"/>
-                <stop offset="70%" stop-color="#0d9488"/><stop offset="100%" stop-color="#059669"/>
-              </linearGradient>
-              <linearGradient id="heroBlueStrand" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#7dd3fc"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/>
-              </linearGradient>
-              <linearGradient id="heroPinkStrand" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fb7185"/><stop offset="50%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#e11d48"/>
-              </linearGradient>
-            </defs>
-            <rect x="0" y="0" width="512" height="512" fill="url(#heroBioBg)"/>
-            <rect x="0" y="0" width="512" height="256" fill="white" opacity="0.08"/>
-            <g transform="translate(256, 256) rotate(-35) translate(-256, -256)">
-              <line x1="220" y1="130" x2="250" y2="130" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-              <line x1="250" y1="130" x2="292" y2="130" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-              <line x1="195" y1="180" x2="240" y2="180" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-              <line x1="240" y1="180" x2="317" y2="180" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-              <line x1="210" y1="230" x2="256" y2="230" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-              <line x1="256" y1="230" x2="302" y2="230" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-              <line x1="220" y1="280" x2="256" y2="280" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-              <line x1="256" y1="280" x2="292" y2="280" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-              <line x1="195" y1="330" x2="256" y2="330" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-              <line x1="256" y1="330" x2="317" y2="330" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-              <line x1="220" y1="380" x2="256" y2="380" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-              <line x1="256" y1="380" x2="292" y2="380" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-              <path d="M 292 110 C 330 180, 330 220, 256 256 C 182 292, 182 340, 220 402" fill="none" stroke="url(#heroPinkStrand)" stroke-width="26" stroke-linecap="round" opacity="0.95"/>
-              <path d="M 220 110 C 182 170, 182 220, 256 256 C 330 292, 330 340, 292 402" fill="none" stroke="url(#heroBlueStrand)" stroke-width="26" stroke-linecap="round"/>
-              <path d="M 220 110 C 182 170, 182 220, 256 256 C 330 292, 330 340, 292 402" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
-            </g>
-          </svg>
-        </a>
+        <a href="#card-bio" class="hero-mini-icon orbit-sat" title="バイオ・ロジカ"><img id="heroBioIcon" alt="バイオ・ロジカ"></a>
         <a href="#card-lab" class="hero-mini-icon orbit-sat" title="ラボ・ロジカ"><img id="heroLabIcon" alt="ラボ・ロジカ"></a>
         <a href="#card-battle" class="hero-mini-icon orbit-sat" title="バトル・ロジカ"><img id="heroBattleIcon" alt="バトル・ロジカ"></a>
         <a href="#card-casino" class="hero-mini-icon orbit-sat" title="カジノ・ロジカ"><img id="heroCasinoIcon" alt="カジノ・ロジカ"></a>
@@ -1062,41 +1035,7 @@
       <article id="card-bio" class="game-card bio">
         <div>
           <div class="game-card-top">
-            <div class="game-icon-frame">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                <defs>
-                  <linearGradient id="cardBioBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#0284c7"/><stop offset="30%" stop-color="#0ea5e9"/>
-                    <stop offset="70%" stop-color="#0d9488"/><stop offset="100%" stop-color="#059669"/>
-                  </linearGradient>
-                  <linearGradient id="cardBlueStrand" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#7dd3fc"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/>
-                  </linearGradient>
-                  <linearGradient id="cardPinkStrand" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#fb7185"/><stop offset="50%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#e11d48"/>
-                  </linearGradient>
-                </defs>
-                <rect x="0" y="0" width="512" height="512" fill="url(#cardBioBg)"/>
-                <rect x="0" y="0" width="512" height="256" fill="white" opacity="0.08"/>
-                <g transform="translate(256, 256) rotate(-35) translate(-256, -256)">
-                  <line x1="220" y1="130" x2="250" y2="130" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-                  <line x1="250" y1="130" x2="292" y2="130" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-                  <line x1="195" y1="180" x2="240" y2="180" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-                  <line x1="240" y1="180" x2="317" y2="180" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-                  <line x1="210" y1="230" x2="256" y2="230" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-                  <line x1="256" y1="230" x2="302" y2="230" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-                  <line x1="220" y1="280" x2="256" y2="280" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-                  <line x1="256" y1="280" x2="292" y2="280" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-                  <line x1="195" y1="330" x2="256" y2="330" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-                  <line x1="256" y1="330" x2="317" y2="330" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-                  <line x1="220" y1="380" x2="256" y2="380" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
-                  <line x1="256" y1="380" x2="292" y2="380" stroke="#f43f5e" stroke-width="14" stroke-linecap="round"/>
-                  <path d="M 292 110 C 330 180, 330 220, 256 256 C 182 292, 182 340, 220 402" fill="none" stroke="url(#cardPinkStrand)" stroke-width="26" stroke-linecap="round" opacity="0.95"/>
-                  <path d="M 220 110 C 182 170, 182 220, 256 256 C 330 292, 330 340, 292 402" fill="none" stroke="url(#cardBlueStrand)" stroke-width="26" stroke-linecap="round"/>
-                  <path d="M 220 110 C 182 170, 182 220, 256 256 C 330 292, 330 340, 292 402" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
-                </g>
-              </svg>
-            </div>
+            <div class="game-icon-frame"><img id="cardBioIcon" alt="バイオ・ロジカ"></div>
             <div>
               <span class="game-role-badge">知識育成 ＆ 思考対戦</span>
               <h3 class="game-title">バイオ・ロジカ</h3>
@@ -2166,6 +2105,43 @@ function createHistoIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* 🧬 バイオ・ロジカ 公式アイコン生成（icon.html準拠） */
+function createBioIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0.0, '#0284c7');
+  bgGrad.addColorStop(0.35, '#0ea5e9');
+  bgGrad.addColorStop(0.70, '#0d9488');
+  bgGrad.addColorStop(1.0, '#059669');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  const glossGrad = ctx.createLinearGradient(0, 0, 0, H * 0.45);
+  glossGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.18)');
+  glossGrad.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+  ctx.fillStyle = glossGrad;
+  ctx.fillRect(0, 0, W, H * 0.45);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '580px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+  ctx.shadowColor = 'rgba(4, 47, 46, 0.45)';
+  ctx.shadowBlur = 28;
+  ctx.shadowOffsetX = 4;
+  ctx.shadowOffsetY = 16;
+  ctx.fillText('🧬', W / 2, H / 2 + 24);
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* 💡 ライフ・ロジカ アイコン生成 */
 function createLifeIconDataUrl() {
   const c = document.createElement('canvas');
@@ -2383,6 +2359,7 @@ function filterNews(cat, btn) {
 
 window.addEventListener('DOMContentLoaded', () => {
   const portalUrl = createPortalIconDataUrl();
+  const bioUrl = createBioIconDataUrl();
   const labUrl = createLabIconDataUrl();
   const battleUrl = createBattleIconDataUrl();
   const casinoUrl = createCasinoIconDataUrl();
@@ -2393,6 +2370,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('navPortalIcon').src = portalUrl;
   document.getElementById('heroPortalIcon').src = portalUrl;
+  document.getElementById('heroBioIcon').src = bioUrl;
+  document.getElementById('cardBioIcon').src = bioUrl;
   document.getElementById('heroLabIcon').src = labUrl;
   document.getElementById('cardLabIcon').src = labUrl;
   document.getElementById('heroBattleIcon').src = battleUrl;
@@ -2443,6 +2422,33 @@ function startHeroOrbit() {
   }
   tick();
 }
+</script>
+<script>
+window.logicaForceReload = function() {
+  try {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        regs.forEach(function(r) { try { r.update(); } catch(_) {} });
+      }).catch(function(){});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function(keys) {
+        keys.forEach(function(k) { try { caches.delete(k); } catch(_) {} });
+      }).catch(function(){});
+    }
+  } catch(_) {}
+  setTimeout(function() {
+    try {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        var u = new URL(window.location.href);
+        u.searchParams.set('_v', String(Date.now()));
+        window.location.replace(u.toString());
+        return;
+      }
+    } catch(_) {}
+    window.location.reload();
+  }, 120);
+};
 </script>
 </body>
 </html>
