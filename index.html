@@ -804,6 +804,58 @@
     min-width: 220px;
   }
 
+  /* 🚀 ロジカ・ランチャーバナー */
+  .launcher-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #065f46 100%);
+    border: 4px solid #38bdf8;
+    box-shadow: 0 10px 0 #0369a1, 0 20px 38px rgba(15, 23, 42, 0.22);
+    border-radius: 28px;
+    padding: 30px 28px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .launcher-banner-info {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .launcher-badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.22);
+    border: 1.5px solid rgba(125, 211, 252, 0.65);
+    color: #bae6fd;
+    font-size: 0.74rem;
+    font-weight: 900;
+    padding: 3px 11px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .launcher-banner-info h3 {
+    font-size: clamp(1.3rem, 2.8vw, 1.7rem);
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .launcher-banner-info p {
+    font-size: 0.92rem;
+    color: #e0f2fe;
+    font-weight: 700;
+    line-height: 1.65;
+  }
+
+  .btn-3d-launcher {
+    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    border-color: #064e3b;
+    box-shadow: 0 5px 0 #064e3b;
+    color: #fff;
+  }
+
   /* 🎵 5. 公式TikTokバナー */
   .tiktok-banner {
     background: linear-gradient(135deg, #0f172a 0%, #3b0764 60%, #831843 100%);
@@ -946,7 +998,8 @@
     .orbit-ring { height: 98px; }
     .hero-mini-icon { width: 52px; height: 52px; border-radius: 14px; }
     .hero-center-icon { width: 88px; height: 88px; border-radius: 22px; }
-    .tiktok-banner { text-align: center; justify-content: center; }
+    .tiktok-banner,
+    .launcher-banner { text-align: center; justify-content: center; }
   }
 </style>
 </head>
@@ -965,6 +1018,7 @@
       </div>
     </a>
     <ul class="nav-links">
+      <li><a href="#launcher">🚀 ランチャー</a></li>
       <li><a href="#games">ゲーム一覧</a></li>
       <li><a href="#ecosystem">繋がる仕組み</a></li>
       <li><a href="#news">最新ニュース</a></li>
@@ -974,6 +1028,7 @@
     </ul>
   </div>
   <nav class="mobile-quick-nav" aria-label="クイックナビ">
+    <a href="#launcher">🚀 ランチャー</a>
     <a href="#games">🎮 ゲーム一覧</a>
     <a href="#ecosystem">🔄 繋がる仕組み</a>
     <a href="#news">📢 最新ニュース</a>
@@ -1016,9 +1071,24 @@
       </p>
 
       <div class="hero-cta-row">
+        <a href="https://bio-labo.github.io/logica-launcher/" class="btn-3d btn-3d-launcher">🚀 ランチャーで全ゲームを開く</a>
         <a href="#games" class="btn-3d btn-3d-primary">🎮 8大タイトルを見る</a>
         <a href="https://www.tiktok.com/@logica_apps" target="_blank" rel="noopener noreferrer" class="btn-3d btn-3d-tiktok">🎵 公式TikTok</a>
       </div>
+    </div>
+  </section>
+
+  <!-- 🚀 ロジカ・ランチャー紹介 -->
+  <section id="launcher" class="container section-wrap" style="padding-top: 8px; padding-bottom: 18px;">
+    <div class="launcher-banner">
+      <div class="launcher-banner-info">
+        <span class="launcher-badge">ALL-IN-ONE LAUNCHER</span>
+        <h3>🚀 全8大タイトルを一括起動！ロジカ・ランチャー</h3>
+        <p>「どのゲームから遊ぼう？」「毎回URLを探すのが大変！」というときに便利な専用ランチャーページ。ロジカ・シリーズ全作品を一覧からワンタップですぐに起動できます。スマホのホーム画面追加にもおすすめです！</p>
+      </div>
+      <a href="https://bio-labo.github.io/logica-launcher/" class="btn-3d btn-3d-launcher">
+        <span>🚀 ランチャーページへ行く ➔</span>
+      </a>
     </div>
   </section>
 
