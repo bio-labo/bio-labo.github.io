@@ -455,6 +455,70 @@
     border-color: #9333ea;
     box-shadow: 0 8px 0 #581c87, 0 18px 32px rgba(147, 51, 234, 0.18);
   }
+  .game-card.puzzle {
+    border-color: #0ea5e9;
+    box-shadow: 0 8px 0 #4f46e5, 0 18px 32px rgba(56, 189, 248, 0.18);
+  }
+  .game-card.create {
+    border-color: #64748b;
+    box-shadow: 0 8px 0 #334155, 0 18px 32px rgba(15, 23, 42, 0.14);
+    position: relative;
+  }
+  .game-card.locked-card {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  }
+  .lock-corner-badge {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: linear-gradient(135deg, #334155, #0f172a);
+    color: #fde047;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(250, 204, 21, 0.55);
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.25);
+    z-index: 2;
+  }
+  .game-icon-frame.has-lock {
+    position: relative;
+    overflow: visible;
+  }
+  .game-icon-frame.has-lock img {
+    border-radius: 17px;
+    filter: grayscale(25%) brightness(0.86);
+  }
+  .icon-lock-badge {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #0f172a;
+    border: 2px solid #fbbf24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  }
+  .orbit-lock-badge {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #0f172a;
+    border: 2px solid #fbbf24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
 
   .game-card-top {
     display: flex;
@@ -499,6 +563,8 @@
   .histo .game-role-badge { background: linear-gradient(135deg, #991b1b, #d97706); }
   .life .game-role-badge { background: linear-gradient(135deg, #047857, #10b981); }
   .party .game-role-badge { background: linear-gradient(135deg, #7c3aed, #06b6d4); }
+  .puzzle .game-role-badge { background: linear-gradient(135deg, #0284c7, #7c3aed); }
+  .create .game-role-badge { background: linear-gradient(135deg, #475569, #1e293b); }
 
   .game-title {
     font-size: 1.42rem;
@@ -540,6 +606,8 @@
   .histo .game-points li::before { color: #b45309; }
   .life .game-points li::before { color: #059669; }
   .party .game-points li::before { color: #7c3aed; }
+  .puzzle .game-points li::before { color: #0284c7; }
+  .create .game-points li::before { color: #64748b; }
 
   .btn-official-site {
     display: flex;
@@ -602,6 +670,23 @@
     background: linear-gradient(180deg, #a855f7 0%, #7c3aed 100%);
     border-color: #4c1d95;
     box-shadow: 0 5px 0 #4c1d95;
+  }
+  .puzzle .btn-official-site {
+    background: linear-gradient(180deg, #38bdf8 0%, #6366f1 100%);
+    border-color: #3730a3;
+    box-shadow: 0 5px 0 #3730a3;
+  }
+  .btn-official-site.locked-btn {
+    background: linear-gradient(180deg, #64748b 0%, #475569 100%);
+    border-color: #334155;
+    box-shadow: 0 4px 0 #334155;
+    color: #e2e8f0;
+    cursor: not-allowed;
+    opacity: 0.92;
+  }
+  .btn-official-site.locked-btn:hover,
+  .btn-official-site.locked-btn:active {
+    transform: none;
   }
 
   /* 🔄 3. ロジカ・エコシステム */
@@ -728,6 +813,8 @@
   .news-tag.histo { background: #b45309; }
   .news-tag.life { background: #059669; }
   .news-tag.party { background: #7c3aed; }
+  .news-tag.puzzle { background: #0284c7; }
+  .news-tag.create { background: #475569; }
 
   /* 📚 理系×文系 総合学習セクション */
   .study-balance-grid {
@@ -1043,10 +1130,10 @@
   <section class="hero-section">
     <div class="container">
       <div class="hero-pill">
-        <span>✨ 完全無料・登録不要・ブラウザで動く8大Webゲーム総合ポータル</span>
+        <span>✨ 完全無料・登録不要・ブラウザで動く10大Webゲーム総合ポータル</span>
       </div>
 
-      <!-- 8大立体アイコン 3Dオービットステージ -->
+      <!-- 10大立体アイコン 3Dオービットステージ -->
       <div class="hero-icons-stage" id="heroOrbitStage">
         <div class="orbit-ring"></div>
         <div class="hero-center-icon" title="LOGICA PORTAL"><img id="heroPortalIcon" alt="LOGICA PORTAL"></div>
@@ -1058,6 +1145,8 @@
         <a href="#card-histo" class="hero-mini-icon orbit-sat" title="ヒスト・ロジカ"><img id="heroHistoIcon" alt="ヒスト・ロジカ"></a>
         <a href="#card-life" class="hero-mini-icon orbit-sat" title="ライフ・ロジカ"><img id="heroLifeIcon" alt="ライフ・ロジカ"></a>
         <a href="#card-party" class="hero-mini-icon orbit-sat" title="パーティ・ロジカ"><img id="heroPartyIcon" alt="パーティ・ロジカ"></a>
+        <a href="#card-puzzle" class="hero-mini-icon orbit-sat" title="パズル・ロジカ"><img id="heroPuzzleIcon" alt="パズル・ロジカ"></a>
+        <a href="#card-create" class="hero-mini-icon orbit-sat" title="クリエイト・ロジカ（制作中）" style="overflow:visible;"><img id="heroCreateIcon" alt="クリエイト・ロジカ" style="border-radius:14px; filter:grayscale(25%) brightness(0.86);"><span class="orbit-lock-badge">🔒</span></a>
       </div>
 
       <h1 class="hero-title">
@@ -1066,13 +1155,13 @@
       </h1>
 
       <p class="hero-sub">
-        理系（理科・実験・バトル）も、文系（歴史・国語・大学学問）も、生活の知恵・パーティー・息抜きも。<br>
+        理系・文系・生活の知恵・パズル・パーティー・息抜きまで。<br>
         勉強がそのまま最強の力に変わる、新世代Webゲームポータル。
       </p>
 
       <div class="hero-cta-row">
         <a href="https://bio-labo.github.io/logica-launcher/" class="btn-3d btn-3d-launcher">🚀 ランチャーで全ゲームを開く</a>
-        <a href="#games" class="btn-3d btn-3d-primary">🎮 8大タイトルを見る</a>
+        <a href="#games" class="btn-3d btn-3d-primary">🎮 10大タイトルを見る</a>
         <a href="https://www.tiktok.com/@logica_apps" target="_blank" rel="noopener noreferrer" class="btn-3d btn-3d-tiktok">🎵 公式TikTok</a>
       </div>
     </div>
@@ -1083,7 +1172,7 @@
     <div class="launcher-banner">
       <div class="launcher-banner-info">
         <span class="launcher-badge">ALL-IN-ONE LAUNCHER</span>
-        <h3>🚀 全8大タイトルを一括起動！ロジカ・ランチャー</h3>
+        <h3>🚀 全タイトルを一括起動！ロジカ・ランチャー</h3>
         <p>「どのゲームから遊ぼう？」「毎回URLを探すのが大変！」というときに便利な専用ランチャーページ。ロジカ・シリーズ全作品を一覧からワンタップですぐに起動できます。スマホのホーム画面追加にもおすすめです！</p>
       </div>
       <a href="https://bio-labo.github.io/logica-launcher/" class="btn-3d btn-3d-launcher">
@@ -1092,11 +1181,11 @@
     </div>
   </section>
 
-  <!-- 🎮 8大タイトル・ラインナップ -->
+  <!-- 🎮 10大タイトル・ラインナップ -->
   <section id="games" class="container section-wrap">
     <div class="section-head">
       <span class="section-badge">LINEUP</span>
-      <h2 class="section-title">ロジカ・シリーズ 8大タイトル</h2>
+      <h2 class="section-title">ロジカ・シリーズ 10大タイトル</h2>
       <p class="section-desc">気になるタイトルの公式サイトをチェックして、ゲームの世界へ飛び込もう！</p>
     </div>
 
@@ -1276,6 +1365,53 @@
           <span>📖 パーティ・ロジカ 公式サイトを見る ➔</span>
         </button>
       </article>
+
+      <!-- 9. パズル・ロジカ -->
+      <article id="card-puzzle" class="game-card puzzle">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon-frame"><img id="cardPuzzleIcon" alt="パズル・ロジカ"></div>
+            <div>
+              <span class="game-role-badge">総合頭脳パズルスタジオ</span>
+              <h3 class="game-title">パズル・ロジカ</h3>
+              <p class="game-catch">言葉・数字・空間の全9大パズルが集結！</p>
+            </div>
+          </div>
+          <ul class="game-points" style="margin-top:16px;">
+            <li>教科別クロスワード(200語+)・ワードサーチ(スワイプ対応)</li>
+            <li>ナンプレ(鬼ムズあり)・お絵かきロジック(45問+)・2048/元素合体</li>
+            <li>ライツアウト・ケンケン・15パズル・一筆書き(24ステージ)収録！</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-official-site" onclick="openGameOfficialSite('puzzle')">
+          <span>📖 パズル・ロジカ 公式サイトを見る ➔</span>
+        </button>
+      </article>
+
+      <!-- 10. クリエイト・ロジカ（制作中ロック） -->
+      <article id="card-create" class="game-card create locked-card">
+        <span class="lock-corner-badge">🔒 制作中</span>
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon-frame has-lock">
+              <img id="cardCreateIcon" alt="クリエイト・ロジカ">
+              <span class="icon-lock-badge" aria-hidden="true">🔒</span>
+            </div>
+            <div>
+              <span class="game-role-badge">AI創作 ＆ プログラミング（準備中）</span>
+              <h3 class="game-title">クリエイト・ロジカ</h3>
+              <p class="game-catch">相棒AI「ロッカーくん」と創る次世代スタジオ</p>
+            </div>
+          </div>
+          <ul class="game-points" style="margin-top:16px;">
+            <li>現在開発中のため、公開までロックされています</li>
+            <li>完成次第このポータルから遊べるようになります！</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-official-site locked-btn" disabled aria-disabled="true">
+          <span>🔒 制作中（公開準備中）</span>
+        </button>
+      </article>
     </div>
   </section>
 
@@ -1350,6 +1486,7 @@
         <p>『ライフ・ロジカ』で450の生活防衛術・防災・マナーを学びつつ、合間には『カジノ・ロジカ』や20種オンライン対戦対応の『パーティ・ロジカ』でリフレッシュ！勉強から日常・交流まで毎日続けられます。</p>
         <div class="study-pill-list">
           <span class="study-pill">💡 ライフ・ロジカ</span>
+          <span class="study-pill">🧩 パズル・ロジカ</span>
           <span class="study-pill">🎰 カジノ・ロジカ</span>
           <span class="study-pill">🎉 パーティ・ロジカ</span>
         </div>
@@ -1419,8 +1556,14 @@
         <button type="button" class="news-tab-btn" onclick="filterNews('histo', this)">📜 ヒスト</button>
         <button type="button" class="news-tab-btn" onclick="filterNews('life', this)">💡 ライフ</button>
         <button type="button" class="news-tab-btn" onclick="filterNews('party', this)">🎉 パーティ</button>
+        <button type="button" class="news-tab-btn" onclick="filterNews('puzzle', this)">🧩 パズル</button>
       </div>
       <div class="news-list" id="newsList">
+        <div class="news-item" data-cat="puzzle">
+          <span class="news-date">2026-12-05</span>
+          <span class="news-tag puzzle">パズル</span>
+          <span class="news-text">教科クロスワード・ワードサーチ・ナンプレ・お絵かきロジック・2048/元素合体・一筆書きなど全9種＆公式紹介サイトを公開！</span>
+        </div>
         <div class="news-item" data-cat="party">
           <span class="news-date">2026-11-28</span>
           <span class="news-tag party">パーティ</span>
@@ -2435,6 +2578,130 @@ function createPartyIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* 🧩 パズル・ロジカ アイコン生成（icon.html 案A準拠） */
+function createPuzzleIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0.0, '#0f172a'); bgGrad.addColorStop(0.5, '#1e1b4b'); bgGrad.addColorStop(1.0, '#090d16');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+  function traceJigsaw(x, y, s, top, right, bottom, left, rCorner) {
+    const k = s * 0.24, neck = s * 0.14;
+    ctx.beginPath(); ctx.moveTo(x + rCorner, y);
+    if (top === 0) ctx.lineTo(x + s - rCorner, y);
+    else {
+      const dir = -top;
+      ctx.lineTo(x + s * 0.5 - neck, y);
+      ctx.bezierCurveTo(x + s * 0.5 - neck * 1.6, y + dir * k * 1.15, x + s * 0.5 + neck * 1.6, y + dir * k * 1.15, x + s * 0.5 + neck, y);
+      ctx.lineTo(x + s - rCorner, y);
+    }
+    ctx.quadraticCurveTo(x + s, y, x + s, y + rCorner);
+    if (right === 0) ctx.lineTo(x + s, y + s - rCorner);
+    else {
+      const dir = right;
+      ctx.lineTo(x + s, y + s * 0.5 - neck);
+      ctx.bezierCurveTo(x + s + dir * k * 1.15, y + s * 0.5 - neck * 1.6, x + s + dir * k * 1.15, y + s * 0.5 + neck * 1.6, x + s, y + s * 0.5 + neck);
+      ctx.lineTo(x + s, y + s - rCorner);
+    }
+    ctx.quadraticCurveTo(x + s, y + s, x + s - rCorner, y + s);
+    if (bottom === 0) ctx.lineTo(x + rCorner, y + s);
+    else {
+      const dir = bottom;
+      ctx.lineTo(x + s * 0.5 + neck, y + s);
+      ctx.bezierCurveTo(x + s * 0.5 + neck * 1.6, y + s + dir * k * 1.15, x + s * 0.5 - neck * 1.6, y + s + dir * k * 1.15, x + s * 0.5 - neck, y + s);
+      ctx.lineTo(x + rCorner, y + s);
+    }
+    ctx.quadraticCurveTo(x, y + s, x, y + s - rCorner);
+    if (left === 0) ctx.lineTo(x, y + rCorner);
+    else {
+      const dir = -left;
+      ctx.lineTo(x, y + s * 0.5 + neck);
+      ctx.bezierCurveTo(x + dir * k * 1.15, y + s * 0.5 + neck * 1.6, x + dir * k * 1.15, y + s * 0.5 - neck * 1.6, x, y + s * 0.5 - neck);
+      ctx.lineTo(x, y + rCorner);
+    }
+    ctx.quadraticCurveTo(x, y, x + rCorner, y);
+    ctx.closePath();
+  }
+
+  const s = 266, ox = 232, oy = 232;
+  [
+    { x: ox, y: oy, t: 0, r: 1, b: 1, l: 0, c1: '#38bdf8', c2: '#0284c7' },
+    { x: ox + s, y: oy, t: 0, r: 0, b: -1, l: -1, c1: '#c084fc', c2: '#7c3aed' },
+    { x: ox, y: oy + s, t: -1, r: -1, b: 0, l: 0, c1: '#34d399', c2: '#059669' },
+    { x: ox + s + 34, y: oy + s + 34, t: 1, r: 0, b: 0, l: 1, c1: '#fde047', c2: '#d97706' }
+  ].forEach(p => {
+    traceJigsaw(p.x, p.y, s, p.t, p.r, p.b, p.l, 38);
+    const g = ctx.createLinearGradient(p.x, p.y, p.x + s, p.y + s);
+    g.addColorStop(0.0, p.c1); g.addColorStop(1.0, p.c2);
+    ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)'; ctx.lineWidth = 7; ctx.stroke();
+  });
+
+  drawSparkle(ctx, 175, 195, 24, 'rgba(56, 189, 248, 0.92)');
+  drawSparkle(ctx, 845, 190, 22, 'rgba(192, 132, 252, 0.92)');
+  drawSparkle(ctx, 840, 835, 28, 'rgba(254, 240, 138, 0.95)');
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
+/* 🛠️ クリエイト・ロジカ アイコン生成（icon.html ロッカーくん準拠） */
+function createCreateIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0.0, '#0b0f19'); bgGrad.addColorStop(0.5, '#1e1b4b'); bgGrad.addColorStop(1.0, '#312e81');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+  ctx.beginPath(); ctx.arc(512, 536, 345, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(0, 229, 255, 0.4)'; ctx.lineWidth = 10; ctx.stroke();
+
+  const cx = 512, cy = 530;
+  ctx.beginPath(); ctx.moveTo(cx, cy - 340); ctx.lineTo(cx, cy - 250);
+  ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 34; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy - 365, 54, 0, Math.PI * 2);
+  ctx.fillStyle = '#fbbf24'; ctx.fill();
+  ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 10; ctx.stroke();
+
+  [-1, 1].forEach(side => {
+    const ex = side === -1 ? cx - 345 : cx + 255;
+    ctx.beginPath(); ctx.roundRect(ex, cy - 125, 90, 210, 45);
+    ctx.fillStyle = '#00e5ff'; ctx.fill();
+  });
+
+  ctx.beginPath();
+  ctx.roundRect(cx - 285, cy - 265, 570, 430, 205);
+  ctx.fillStyle = '#f8fafc'; ctx.fill();
+  ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 26; ctx.stroke();
+
+  ctx.beginPath();
+  ctx.roundRect(cx - 220, cy - 172, 440, 275, 136);
+  ctx.fillStyle = '#0f172a'; ctx.fill();
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 14; ctx.stroke();
+
+  [-92, 92].forEach(ox => {
+    ctx.beginPath(); ctx.arc(cx + ox, cy - 42, 42, 0, Math.PI * 2);
+    ctx.fillStyle = '#fbbf24'; ctx.fill();
+  });
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* ============================================================================
    2. 公式サイト遷移＆ニュース絞り込み
 ============================================================================ */
@@ -2498,6 +2765,13 @@ const OFFICIAL_SITE_INFO = {
     ready: true,
     localUrl: '../パーティ・ロジカ/intro.html',
     webUrl: 'https://bio-labo.github.io/party-logica/intro.html'
+  },
+  puzzle: {
+    emoji: '🧩',
+    title: 'パズル・ロジカ 公式サイト',
+    ready: true,
+    localUrl: '../パズル・ロジカ/intro.html',
+    webUrl: 'https://bio-labo.github.io/puzzle-logica-/intro.html'
   }
 };
 
@@ -2541,6 +2815,8 @@ window.addEventListener('DOMContentLoaded', () => {
   const histoUrl = createHistoIconDataUrl();
   const lifeUrl = createLifeIconDataUrl();
   const partyUrl = createPartyIconDataUrl();
+  const puzzleUrl = createPuzzleIconDataUrl();
+  const createUrl = createCreateIconDataUrl();
 
   document.getElementById('navPortalIcon').src = portalUrl;
   document.getElementById('heroPortalIcon').src = portalUrl;
@@ -2560,6 +2836,10 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('cardLifeIcon').src = lifeUrl;
   document.getElementById('heroPartyIcon').src = partyUrl;
   document.getElementById('cardPartyIcon').src = partyUrl;
+  document.getElementById('heroPuzzleIcon').src = puzzleUrl;
+  document.getElementById('cardPuzzleIcon').src = puzzleUrl;
+  document.getElementById('heroCreateIcon').src = createUrl;
+  document.getElementById('cardCreateIcon').src = createUrl;
 
   startHeroOrbit();
 });
