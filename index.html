@@ -943,6 +943,64 @@
     color: #fff;
   }
 
+  /* 🧮 シリーズ外・別作品バナー（CALC ONE） */
+  .calcone-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e1b4b 100%);
+    border: 4px solid #6366f1;
+    box-shadow: 0 10px 0 #3730a3, 0 20px 38px rgba(15, 23, 42, 0.24);
+    border-radius: 28px;
+    padding: 30px 28px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .calcone-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    min-width: 260px;
+  }
+  .calcone-icon-frame {
+    width: 84px;
+    height: 84px;
+    border-radius: 22px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+    background: #0f172a;
+  }
+  .calcone-icon-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .calcone-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 220px;
+  }
+  .btn-3d-calcone {
+    background: linear-gradient(180deg, #38bdf8 0%, #4f46e5 100%);
+    border-color: #312e81;
+    box-shadow: 0 5px 0 #312e81;
+    color: #fff;
+  }
+  .btn-3d-calcone-sub {
+    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    border-color: #0f172a;
+    box-shadow: 0 4px 0 #0f172a;
+    color: #e2e8f0;
+    font-size: 0.88rem;
+    padding: 10px 18px;
+  }
+
   /* 🎵 5. 公式TikTokバナー */
   .tiktok-banner {
     background: linear-gradient(135deg, #0f172a 0%, #3b0764 60%, #831843 100%);
@@ -1086,7 +1144,10 @@
     .hero-mini-icon { width: 52px; height: 52px; border-radius: 14px; }
     .hero-center-icon { width: 88px; height: 88px; border-radius: 22px; }
     .tiktok-banner,
-    .launcher-banner { text-align: center; justify-content: center; }
+    .launcher-banner,
+    .calcone-banner { text-align: center; justify-content: center; }
+    .calcone-banner-left { flex-direction: column; text-align: center; }
+    .calcone-actions { width: 100%; }
   }
 </style>
 </head>
@@ -1412,6 +1473,28 @@
           <span>🔒 制作中（公開準備中）</span>
         </button>
       </article>
+    </div>
+  </section>
+
+  <!-- 🧮 シリーズ外・別作品：CALC ONE -->
+  <section id="calcone" class="container section-wrap" style="padding-top: 10px; padding-bottom: 18px;">
+    <div class="calcone-banner">
+      <div class="calcone-banner-left">
+        <div class="calcone-icon-frame"><img id="calcOneBannerIcon" alt="CALC ONE"></div>
+        <div class="launcher-banner-info">
+          <span class="launcher-badge" style="background:rgba(99,102,241,0.28); border-color:rgba(165,180,252,0.65); color:#c7d2fe;">STANDALONE APP（ロジカシリーズ外・別作品）</span>
+          <h3>🧮 CALC ONE（カルクワン）｜ オールインワン計算アプリ</h3>
+          <p>ロジカ・シリーズとは別の実用ツール作品！普通の電卓・関数電卓13機能（グラフ・方程式・ベクトル・微積）・理科（化学/物理）公式穴埋め・日常計算13機能（割引・割り勘・時給・複利等）がこれ1本に。完全無料・広告ゼロ！</p>
+        </div>
+      </div>
+      <div class="calcone-actions">
+        <button type="button" class="btn-3d btn-3d-calcone" onclick="openGameOfficialSite('calcone')">
+          <span>📖 CALC ONE 公式サイト ➔</span>
+        </button>
+        <button type="button" class="btn-3d btn-3d-calcone-sub" onclick="openCalcOneApp()">
+          <span>🧮 アプリを直接開く</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -2702,6 +2785,57 @@ function createCreateIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* 🧮 CALC ONE アイコン生成（2×2四則演算ネオンタイル＋キラキラ） */
+function createCalcOneIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0.0, '#0f172a'); bgGrad.addColorStop(0.55, '#1e293b'); bgGrad.addColorStop(1.0, '#1e1b4b');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+  drawSparkle(ctx, 130, 185, 22, '#38bdf8');
+  drawSparkle(ctx, 890, 860, 22, '#fb923c');
+
+  const bx = 172, by = 172, bs = 680;
+  const frameGrad = ctx.createLinearGradient(bx, by, bx + bs, by + bs);
+  frameGrad.addColorStop(0.0, '#38bdf8'); frameGrad.addColorStop(0.5, '#6366f1'); frameGrad.addColorStop(1.0, '#34d399');
+  ctx.beginPath(); ctx.roundRect(bx, by, bs, bs, 96);
+  ctx.fillStyle = '#111827'; ctx.fill();
+  ctx.strokeStyle = frameGrad; ctx.lineWidth = 14; ctx.stroke();
+
+  const tiles = [
+    { sym: '＋', c1: '#38bdf8', c2: '#0284c7' },
+    { sym: '−', c1: '#818cf8', c2: '#4f46e5' },
+    { sym: '×', c1: '#34d399', c2: '#059669' },
+    { sym: '÷', c1: '#fb923c', c2: '#ea580c' }
+  ];
+  const pad = 44, gap = 32, ts = (bs - pad * 2 - gap) / 2;
+  tiles.forEach((t, idx) => {
+    const col = idx % 2, row = Math.floor(idx / 2);
+    const tx = bx + pad + col * (ts + gap), ty = by + pad + row * (ts + gap);
+    const g = ctx.createLinearGradient(tx, ty, tx + ts, ty + ts);
+    g.addColorStop(0.0, t.c1); g.addColorStop(1.0, t.c2);
+    ctx.beginPath(); ctx.roundRect(tx, ty, ts, ts, 44);
+    ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 175px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(t.sym, tx + ts / 2, ty + ts / 2 + 8);
+  });
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* ============================================================================
    2. 公式サイト遷移＆ニュース絞り込み
 ============================================================================ */
@@ -2772,8 +2906,19 @@ const OFFICIAL_SITE_INFO = {
     ready: true,
     localUrl: '../パズル・ロジカ/intro.html',
     webUrl: 'https://bio-labo.github.io/puzzle-logica-/intro.html'
+  },
+  calcone: {
+    emoji: '🧮',
+    title: 'CALC ONE 公式サイト',
+    ready: true,
+    localUrl: '../計算アプリ/intro.html',
+    webUrl: 'https://bio-labo.github.io/calc-one/intro.html'
   }
 };
+
+function openCalcOneApp() {
+  window.location.href = isLocalEnv() ? '../計算アプリ/index.html' : 'https://bio-labo.github.io/calc-one/';
+}
 
 function openGameOfficialSite(key) {
   const info = OFFICIAL_SITE_INFO[key];
@@ -2840,6 +2985,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('cardPuzzleIcon').src = puzzleUrl;
   document.getElementById('heroCreateIcon').src = createUrl;
   document.getElementById('cardCreateIcon').src = createUrl;
+  document.getElementById('calcOneBannerIcon').src = createCalcOneIconDataUrl();
 
   startHeroOrbit();
 });
