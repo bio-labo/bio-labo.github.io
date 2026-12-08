@@ -463,6 +463,14 @@
     border-color: #e11d48;
     box-shadow: 0 8px 0 #881337, 0 18px 32px rgba(225, 29, 72, 0.18);
   }
+  .game-card.calcone {
+    border-color: #6366f1;
+    box-shadow: 0 8px 0 #3730a3, 0 18px 32px rgba(99, 102, 241, 0.18);
+  }
+  .game-card.lockermemo {
+    border-color: #0ea5e9;
+    box-shadow: 0 8px 0 #0369a1, 0 18px 32px rgba(14, 165, 233, 0.18);
+  }
   .game-card.create {
     border-color: #64748b;
     box-shadow: 0 8px 0 #334155, 0 18px 32px rgba(15, 23, 42, 0.14);
@@ -569,6 +577,8 @@
   .party .game-role-badge { background: linear-gradient(135deg, #7c3aed, #06b6d4); }
   .puzzle .game-role-badge { background: linear-gradient(135deg, #0284c7, #7c3aed); }
   .mystery .game-role-badge { background: linear-gradient(135deg, #e11d48, #4f46e5); }
+  .calcone .game-role-badge { background: linear-gradient(135deg, #0284c7, #6366f1); }
+  .lockermemo .game-role-badge { background: linear-gradient(135deg, #0284c7, #0f172a); }
   .create .game-role-badge { background: linear-gradient(135deg, #475569, #1e293b); }
 
   .game-title {
@@ -613,6 +623,8 @@
   .party .game-points li::before { color: #7c3aed; }
   .puzzle .game-points li::before { color: #0284c7; }
   .mystery .game-points li::before { color: #e11d48; }
+  .calcone .game-points li::before { color: #4f46e5; }
+  .lockermemo .game-points li::before { color: #0284c7; }
   .create .game-points li::before { color: #64748b; }
 
   .btn-official-site {
@@ -686,6 +698,16 @@
     background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
     border-color: #881337;
     box-shadow: 0 5px 0 #881337;
+  }
+  .calcone .btn-official-site {
+    background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+    border-color: #312e81;
+    box-shadow: 0 5px 0 #312e81;
+  }
+  .lockermemo .btn-official-site {
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    border-color: #075985;
+    box-shadow: 0 5px 0 #075985;
   }
   .btn-official-site.locked-btn {
     background: linear-gradient(180deg, #64748b 0%, #475569 100%);
@@ -1511,25 +1533,58 @@
     </div>
   </section>
 
-  <!-- 🧮 シリーズ外・別作品：CALC ONE -->
-  <section id="calcone" class="container section-wrap" style="padding-top: 10px; padding-bottom: 18px;">
-    <div class="calcone-banner">
-      <div class="calcone-banner-left">
-        <div class="calcone-icon-frame"><img id="calcOneBannerIcon" alt="CALC ONE"></div>
-        <div class="launcher-banner-info">
-          <span class="launcher-badge" style="background:rgba(99,102,241,0.28); border-color:rgba(165,180,252,0.65); color:#c7d2fe;">STANDALONE APP（ロジカシリーズ外・別作品）</span>
-          <h3>🧮 CALC ONE（カルクワン）｜ オールインワン計算アプリ</h3>
-          <p>ロジカ・シリーズとは別の実用ツール作品！普通の電卓・関数電卓13機能（グラフ・方程式・ベクトル・微積）・理科（化学/物理）公式穴埋め・日常計算13機能（割引・割り勘・時給・複利等）がこれ1本に。完全無料・広告ゼロ！</p>
+  <!-- 🛠️ シリーズ外・別作品（実用アプリ） -->
+  <section id="standalone-apps" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">STANDALONE APPS</span>
+      <h2 class="section-title">ロジカ・シリーズ外の別作品</h2>
+      <p class="section-desc">ゲーム以外にも毎日使える便利な実用ツールを公開中！こちらも完全無料・広告ゼロで使えます。</p>
+    </div>
+
+    <div class="games-grid">
+      <!-- CALC ONE -->
+      <article id="card-calcone" class="game-card calcone">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon-frame"><img id="calcOneCardIcon" alt="CALC ONE"></div>
+            <div>
+              <span class="game-role-badge">オールインワン計算アプリ</span>
+              <h3 class="game-title">CALC ONE</h3>
+              <p class="game-catch">電卓・関数・理科・暮らしの計算をこれ1本で</p>
+            </div>
+          </div>
+          <ul class="game-points" style="margin-top:16px;">
+            <li>普通の電卓＋関数電卓13機能（グラフ・方程式・ベクトル・微積）</li>
+            <li>理科（化学・物理）の公式検索＆穴埋め計算（×10ⁿ入力対応）</li>
+            <li>割引・割り勘・時給・複利など日常計算13種＆広告ゼロ！</li>
+          </ul>
         </div>
-      </div>
-      <div class="calcone-actions">
-        <button type="button" class="btn-3d btn-3d-calcone" onclick="openGameOfficialSite('calcone')">
-          <span>📖 CALC ONE 公式サイト ➔</span>
+        <button type="button" class="btn-official-site" onclick="openGameOfficialSite('calcone')">
+          <span>📖 CALC ONE 公式サイトを見る ➔</span>
         </button>
-        <button type="button" class="btn-3d btn-3d-calcone-sub" onclick="openCalcOneApp()">
-          <span>🧮 アプリを直接開く</span>
+      </article>
+
+      <!-- LOCKER MEMO -->
+      <article id="card-lockermemo" class="game-card lockermemo">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon-frame"><img id="lockerMemoCardIcon" alt="LOCKER MEMO"></div>
+            <div>
+              <span class="game-role-badge">鍵付き＆日常ランチャーメモ</span>
+              <h3 class="game-title">LOCKER MEMO</h3>
+              <p class="game-catch">AES-GCM 256bit暗号化 × 2階層便利メモ</p>
+            </div>
+          </div>
+          <ul class="game-points" style="margin-top:16px;">
+            <li>「日常メモ」と「鍵付き秘密ロッカー」の2エリアを使い分け</li>
+            <li>ID/パスワード伏せ字＆1タップコピー＋切替・終了時自動ロック</li>
+            <li>合言葉クラウド同期・JSONバックアップ・PWA対応＆広告ゼロ！</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-official-site" onclick="openGameOfficialSite('lockermemo')">
+          <span>📖 LOCKER MEMO 公式サイトを見る ➔</span>
         </button>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -2918,6 +2973,58 @@ function createMysteryIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* 🔐 LOCKER MEMO アイコン生成（案A準拠） */
+function createLockerMemoIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0.0, '#0b0f19'); bgGrad.addColorStop(0.5, '#131c36'); bgGrad.addColorStop(1.0, '#1e1b4b');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+  const dx = 192, dy = 148, dw = 640, dh = 728;
+  const strokeGrad = ctx.createLinearGradient(dx, dy, dx + dw, dy + dh);
+  strokeGrad.addColorStop(0.0, '#38bdf8'); strokeGrad.addColorStop(0.5, '#60a5fa'); strokeGrad.addColorStop(1.0, '#a855f7');
+  ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 84);
+  ctx.fillStyle = '#0f172a'; ctx.fill();
+  ctx.strokeStyle = strokeGrad; ctx.lineWidth = 14; ctx.stroke();
+
+  ctx.fillStyle = '#0e7490';
+  [210, 250, 290].forEach(sy => {
+    ctx.beginPath(); ctx.roundRect(dx + 115, sy, dw - 230, 18, 9); ctx.fill();
+  });
+
+  ctx.beginPath(); ctx.roundRect(dx + dw - 76, 465, 22, 108, 11);
+  ctx.fillStyle = '#38bdf8'; ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(512, 520, 92, Math.PI, 0, false);
+  ctx.lineTo(604, 575); ctx.moveTo(420, 520); ctx.lineTo(420, 575);
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 42; ctx.lineCap = 'round'; ctx.stroke();
+
+  const lockGrad = ctx.createLinearGradient(356, 545, 668, 795);
+  lockGrad.addColorStop(0.0, '#fef08a'); lockGrad.addColorStop(0.5, '#fbbf24'); lockGrad.addColorStop(1.0, '#d97706');
+  ctx.beginPath(); ctx.roundRect(356, 545, 312, 250, 48);
+  ctx.fillStyle = lockGrad; ctx.fill();
+  ctx.strokeStyle = '#fffbeb'; ctx.lineWidth = 6; ctx.stroke();
+
+  ctx.beginPath(); ctx.arc(512, 650, 26, 0, Math.PI * 2); ctx.fillStyle = '#0f172a'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(498, 662); ctx.lineTo(526, 662); ctx.lineTo(534, 725); ctx.lineTo(490, 725); ctx.closePath();
+  ctx.fillStyle = '#0f172a'; ctx.fill();
+
+  drawSparkle(ctx, 140, 165, 20, '#38bdf8');
+  drawSparkle(ctx, 875, 195, 22, '#fbbf24');
+  drawSparkle(ctx, 880, 860, 18, '#a855f7');
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* ============================================================================
    2. 公式サイト遷移＆ニュース絞り込み
 ============================================================================ */
@@ -3002,11 +3109,22 @@ const OFFICIAL_SITE_INFO = {
     ready: true,
     localUrl: '../計算アプリ/intro.html',
     webUrl: 'https://bio-labo.github.io/calc-one/intro.html'
+  },
+  lockermemo: {
+    emoji: '🔐',
+    title: 'LOCKER MEMO 公式サイト',
+    ready: true,
+    localUrl: '../LOCKER MEMO/intro.html',
+    webUrl: 'https://bio-labo.github.io/LOCKER-MEMO/intro.html'
   }
 };
 
 function openCalcOneApp() {
   window.location.href = isLocalEnv() ? '../計算アプリ/index.html' : 'https://bio-labo.github.io/calc-one/';
+}
+
+function openLockerMemoApp() {
+  window.location.href = isLocalEnv() ? '../LOCKER MEMO/index.html' : 'https://bio-labo.github.io/LOCKER-MEMO/';
 }
 
 function openGameOfficialSite(key) {
@@ -3077,7 +3195,8 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('cardMysteryIcon').src = mysteryUrl;
   document.getElementById('heroCreateIcon').src = createUrl;
   document.getElementById('cardCreateIcon').src = createUrl;
-  document.getElementById('calcOneBannerIcon').src = createCalcOneIconDataUrl();
+  document.getElementById('calcOneCardIcon').src = createCalcOneIconDataUrl();
+  document.getElementById('lockerMemoCardIcon').src = createLockerMemoIconDataUrl();
 
   startHeroOrbit();
 });
