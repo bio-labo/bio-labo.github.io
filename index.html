@@ -9,9 +9,9 @@
 <meta property="og:title" content="LOGICA PORTAL（ロジカ・ポータル）公式サイト">
 <meta property="og:description" content="あそべ、理系脳。きわめろ、ロジック。バイオ・ロジカ、ラボ・ロジカ、バトル・ロジカ、カジノ・ロジカの4大Webゲーム総合ポータル！">
 <meta name="theme-color" content="#0f172a">
-<link rel="icon" type="image/png" href="logica-portal-icon-1024x1024%20(2).png">
-<link rel="apple-touch-icon" sizes="180x180" href="logica-portal-icon-1024x1024%20(2).png">
-<link rel="apple-touch-icon-precomposed" href="logica-portal-icon-1024x1024%20(2).png">
+<link rel="icon" type="image/png" href="logica-portal-icon-1024x1024%20(3).png">
+<link rel="apple-touch-icon" sizes="180x180" href="logica-portal-icon-1024x1024%20(3).png">
+<link rel="apple-touch-icon-precomposed" href="logica-portal-icon-1024x1024%20(3).png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="LOGICA PORTAL">
@@ -1193,7 +1193,7 @@
 <header class="navbar">
   <div class="container nav-inner">
     <a href="#" class="brand">
-      <img id="navPortalIcon" class="brand-icon-img" alt="LOGICA PORTAL アイコン">
+      <img id="navPortalIcon" class="brand-icon-img" src="logica-portal-icon-1024x1024%20(3).png" onerror="this.onerror=null;this.src=createPortalIconDataUrl();" alt="LOGICA PORTAL アイコン">
       <div class="brand-title-wrap">
         <span class="brand-name">LOGICA PORTAL</span>
         <span class="brand-sub">ロジカ・シリーズ総合公式サイト</span>
@@ -1229,7 +1229,7 @@
       <!-- 11大立体アイコン 3Dオービットステージ -->
       <div class="hero-icons-stage" id="heroOrbitStage">
         <div class="orbit-ring"></div>
-        <div class="hero-center-icon" title="LOGICA PORTAL"><img id="heroPortalIcon" alt="LOGICA PORTAL"></div>
+        <div class="hero-center-icon" title="LOGICA PORTAL"><img id="heroPortalIcon" src="logica-portal-icon-1024x1024%20(3).png" onerror="this.onerror=null;this.src=createPortalIconDataUrl();" alt="LOGICA PORTAL"></div>
         <a href="#card-bio" class="hero-mini-icon orbit-sat" title="バイオ・ロジカ"><img id="heroBioIcon" alt="バイオ・ロジカ"></a>
         <a href="#card-lab" class="hero-mini-icon orbit-sat" title="ラボ・ロジカ"><img id="heroLabIcon" alt="ラボ・ロジカ"></a>
         <a href="#card-battle" class="hero-mini-icon orbit-sat" title="バトル・ロジカ"><img id="heroBattleIcon" alt="バトル・ロジカ"></a>
@@ -3141,7 +3141,6 @@ function filterNews(cat, btn) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  const portalUrl = createPortalIconDataUrl();
   const bioUrl = createBioIconDataUrl();
   const labUrl = createLabIconDataUrl();
   const battleUrl = createBattleIconDataUrl();
@@ -3154,8 +3153,6 @@ window.addEventListener('DOMContentLoaded', () => {
   const mysteryUrl = createMysteryIconDataUrl();
   const createUrl = createCreateIconDataUrl();
 
-  document.getElementById('navPortalIcon').src = portalUrl;
-  document.getElementById('heroPortalIcon').src = portalUrl;
   document.getElementById('heroBioIcon').src = bioUrl;
   document.getElementById('cardBioIcon').src = bioUrl;
   document.getElementById('heroLabIcon').src = labUrl;
