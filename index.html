@@ -463,6 +463,10 @@
     border-color: #e11d48;
     box-shadow: 0 8px 0 #881337, 0 18px 32px rgba(225, 29, 72, 0.18);
   }
+  .game-card.cardgame {
+    border-color: #4f46e5;
+    box-shadow: 0 8px 0 #312e81, 0 18px 32px rgba(79, 70, 229, 0.18);
+  }
   .game-card.calcone {
     border-color: #6366f1;
     box-shadow: 0 8px 0 #3730a3, 0 18px 32px rgba(99, 102, 241, 0.18);
@@ -577,6 +581,7 @@
   .party .game-role-badge { background: linear-gradient(135deg, #7c3aed, #06b6d4); }
   .puzzle .game-role-badge { background: linear-gradient(135deg, #0284c7, #7c3aed); }
   .mystery .game-role-badge { background: linear-gradient(135deg, #e11d48, #4f46e5); }
+  .cardgame .game-role-badge { background: linear-gradient(135deg, #2563eb, #9333ea); }
   .calcone .game-role-badge { background: linear-gradient(135deg, #0284c7, #6366f1); }
   .lockermemo .game-role-badge { background: linear-gradient(135deg, #0284c7, #0f172a); }
   .create .game-role-badge { background: linear-gradient(135deg, #475569, #1e293b); }
@@ -623,6 +628,7 @@
   .party .game-points li::before { color: #7c3aed; }
   .puzzle .game-points li::before { color: #0284c7; }
   .mystery .game-points li::before { color: #e11d48; }
+  .cardgame .game-points li::before { color: #4f46e5; }
   .calcone .game-points li::before { color: #4f46e5; }
   .lockermemo .game-points li::before { color: #0284c7; }
   .create .game-points li::before { color: #64748b; }
@@ -698,6 +704,11 @@
     background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
     border-color: #881337;
     box-shadow: 0 5px 0 #881337;
+  }
+  .cardgame .btn-official-site {
+    background: linear-gradient(180deg, #60a5fa 0%, #4f46e5 100%);
+    border-color: #312e81;
+    box-shadow: 0 5px 0 #312e81;
   }
   .calcone .btn-official-site {
     background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
@@ -848,6 +859,7 @@
   .news-tag.party { background: #7c3aed; }
   .news-tag.puzzle { background: #0284c7; }
   .news-tag.mystery { background: #e11d48; }
+  .news-tag.cardgame { background: #4f46e5; }
   .news-tag.create { background: #475569; }
 
   /* 📚 理系×文系 総合学習セクション */
@@ -1223,10 +1235,10 @@
   <section class="hero-section">
     <div class="container">
       <div class="hero-pill">
-        <span>✨ 完全無料・登録不要・ブラウザで動く11大Webゲーム総合ポータル</span>
+        <span>✨ 完全無料・登録不要・ブラウザで動く12大Webゲーム総合ポータル</span>
       </div>
 
-      <!-- 11大立体アイコン 3Dオービットステージ -->
+      <!-- 12大立体アイコン 3Dオービットステージ -->
       <div class="hero-icons-stage" id="heroOrbitStage">
         <div class="orbit-ring"></div>
         <div class="hero-center-icon" title="LOGICA PORTAL"><img id="heroPortalIcon" src="logica-portal-icon-1024x1024%20(3).png" onerror="this.onerror=null;this.src=createPortalIconDataUrl();" alt="LOGICA PORTAL"></div>
@@ -1240,6 +1252,7 @@
         <a href="#card-party" class="hero-mini-icon orbit-sat" title="パーティ・ロジカ"><img id="heroPartyIcon" alt="パーティ・ロジカ"></a>
         <a href="#card-puzzle" class="hero-mini-icon orbit-sat" title="パズル・ロジカ"><img id="heroPuzzleIcon" alt="パズル・ロジカ"></a>
         <a href="#card-mystery" class="hero-mini-icon orbit-sat" title="ミステリー・ロジカ"><img id="heroMysteryIcon" alt="ミステリー・ロジカ"></a>
+        <a href="#card-cardgame" class="hero-mini-icon orbit-sat" title="カード・ロジカ"><img id="heroCardGameIcon" alt="カード・ロジカ"></a>
         <a href="#card-create" class="hero-mini-icon orbit-sat" title="クリエイト・ロジカ（制作中）" style="overflow:visible;"><img id="heroCreateIcon" alt="クリエイト・ロジカ" style="border-radius:14px; filter:grayscale(25%) brightness(0.86);"><span class="orbit-lock-badge">🔒</span></a>
       </div>
 
@@ -1255,7 +1268,7 @@
 
       <div class="hero-cta-row">
         <a href="https://bio-labo.github.io/logica-launcher/" class="btn-3d btn-3d-launcher">🚀 ランチャーで全ゲームを開く</a>
-        <a href="#games" class="btn-3d btn-3d-primary">🎮 11大タイトルを見る</a>
+        <a href="#games" class="btn-3d btn-3d-primary">🎮 12大タイトルを見る</a>
       </div>
     </div>
   </section>
@@ -1274,11 +1287,11 @@
     </div>
   </section>
 
-  <!-- 🎮 11大タイトル・ラインナップ -->
+  <!-- 🎮 12大タイトル・ラインナップ -->
   <section id="games" class="container section-wrap">
     <div class="section-head">
       <span class="section-badge">LINEUP</span>
-      <h2 class="section-title">ロジカ・シリーズ 11大タイトル</h2>
+      <h2 class="section-title">ロジカ・シリーズ 12大タイトル</h2>
       <p class="section-desc">気になるタイトルの公式サイトをチェックして、ゲームの世界へ飛び込もう！</p>
     </div>
 
@@ -1503,7 +1516,29 @@
         </button>
       </article>
 
-      <!-- 11. クリエイト・ロジカ（制作中ロック） -->
+      <!-- 11. カード・ロジカ -->
+      <article id="card-cardgame" class="game-card cardgame">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon-frame"><img id="cardCardGameIcon" alt="カード・ロジカ"></div>
+            <div>
+              <span class="game-role-badge">オールスター戦略TCG</span>
+              <h3 class="game-title">カード・ロジカ</h3>
+              <p class="game-catch">バイオ×バトル×ヒスト 全116種が激突！</p>
+            </div>
+          </div>
+          <ul class="game-points" style="margin-top:16px;">
+            <li>バイオ20種・バトル敵8種・ヒスト24偉人など全116種参戦</li>
+            <li>ATP×シールド4枚×覚醒＆N〜LR天井付き絵柄違いガチャ</li>
+            <li>ランダムマッチ・6桁ルーム・8桁フレンド招待対戦完備！</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-official-site" onclick="openGameOfficialSite('cardgame')">
+          <span>📖 カード・ロジカ 公式サイトを見る ➔</span>
+        </button>
+      </article>
+
+      <!-- 12. クリエイト・ロジカ（制作中ロック） -->
       <article id="card-create" class="game-card create locked-card">
         <span class="lock-corner-badge">🔒 制作中</span>
         <div>
@@ -1716,8 +1751,14 @@
         <button type="button" class="news-tab-btn" onclick="filterNews('party', this)">🎉 パーティ</button>
         <button type="button" class="news-tab-btn" onclick="filterNews('puzzle', this)">🧩 パズル</button>
         <button type="button" class="news-tab-btn" onclick="filterNews('mystery', this)">🔍 ミステリー</button>
+        <button type="button" class="news-tab-btn" onclick="filterNews('cardgame', this)">🃏 カード</button>
       </div>
       <div class="news-list" id="newsList">
+        <div class="news-item" data-cat="cardgame">
+          <span class="news-date">2026-12-12</span>
+          <span class="news-tag cardgame">カード</span>
+          <span class="news-text">バイオ×バトル×ヒスト全116種参戦！N〜LR天井付きガチャ＆ランダム・6桁ルーム・フレンド対戦を搭載し公開！</span>
+        </div>
         <div class="news-item" data-cat="mystery">
           <span class="news-date">2026-12-07</span>
           <span class="news-tag mystery">ミステリー</span>
@@ -3008,6 +3049,50 @@ function createLockerMemoIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* 🃏 カード・ロジカ アイコン生成（icon.html 案A準拠） */
+function createCardGameIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0.0, '#2563eb'); bgGrad.addColorStop(0.5, '#4f46e5'); bgGrad.addColorStop(1.0, '#7c3aed');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+  function drawCard(cx, cy, rot, w, h, borderCol) {
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(rot * Math.PI / 180);
+    ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 34);
+    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.strokeStyle = borderCol; ctx.lineWidth = 14; ctx.stroke();
+    ctx.restore();
+  }
+  drawCard(330, 540, -18, 300, 440, '#38bdf8');
+  drawCard(694, 540, 18, 300, 440, '#ec4899');
+  drawCard(512, 495, 0, 350, 500, '#fbbf24');
+
+  const artGrad = ctx.createLinearGradient(372, 285, 652, 515);
+  artGrad.addColorStop(0.0, '#38bdf8'); artGrad.addColorStop(1.0, '#ec4899');
+  ctx.beginPath(); ctx.roundRect(372, 285, 280, 220, 24);
+  ctx.fillStyle = artGrad; ctx.fill();
+
+  let rot = Math.PI / 2 * 3, step = Math.PI / 5;
+  ctx.beginPath(); ctx.moveTo(512, 325);
+  for (let i = 0; i < 5; i++) {
+    ctx.lineTo(512 + Math.cos(rot) * 70, 395 + Math.sin(rot) * 70); rot += step;
+    ctx.lineTo(512 + Math.cos(rot) * 32, 395 + Math.sin(rot) * 32); rot += step;
+  }
+  ctx.closePath(); ctx.fillStyle = '#fef08a'; ctx.fill();
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* ============================================================================
    2. 公式サイト遷移＆ニュース絞り込み
 ============================================================================ */
@@ -3086,6 +3171,13 @@ const OFFICIAL_SITE_INFO = {
     localUrl: '../ミステリー・ロジカ/intro.html',
     webUrl: 'https://bio-labo.github.io/mystery-logica/intro.html'
   },
+  cardgame: {
+    emoji: '🃏',
+    title: 'カード・ロジカ 公式サイト',
+    ready: true,
+    localUrl: '../カード・ロジカ/intro.html',
+    webUrl: 'https://bio-labo.github.io/card-logica/intro.html'
+  },
   calcone: {
     emoji: '🧮',
     title: 'CALC ONE 公式サイト',
@@ -3151,6 +3243,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const partyUrl = createPartyIconDataUrl();
   const puzzleUrl = createPuzzleIconDataUrl();
   const mysteryUrl = createMysteryIconDataUrl();
+  const cardGameUrl = createCardGameIconDataUrl();
   const createUrl = createCreateIconDataUrl();
 
   document.getElementById('heroBioIcon').src = bioUrl;
@@ -3173,6 +3266,8 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('cardPuzzleIcon').src = puzzleUrl;
   document.getElementById('heroMysteryIcon').src = mysteryUrl;
   document.getElementById('cardMysteryIcon').src = mysteryUrl;
+  document.getElementById('heroCardGameIcon').src = cardGameUrl;
+  document.getElementById('cardCardGameIcon').src = cardGameUrl;
   document.getElementById('heroCreateIcon').src = createUrl;
   document.getElementById('cardCreateIcon').src = createUrl;
   document.getElementById('calcOneCardIcon').src = createCalcOneIconDataUrl();
