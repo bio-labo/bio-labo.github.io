@@ -475,6 +475,18 @@
     border-color: #0ea5e9;
     box-shadow: 0 8px 0 #0369a1, 0 18px 32px rgba(14, 165, 233, 0.18);
   }
+  .game-card.snapkit {
+    border-color: #10b981;
+    box-shadow: 0 8px 0 #047857, 0 18px 32px rgba(16, 185, 129, 0.18);
+  }
+  @media (min-width: 821px) {
+    #card-snapkit {
+      grid-column: 1 / -1;
+      max-width: 548px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
   .game-card.create {
     border-color: #64748b;
     box-shadow: 0 8px 0 #334155, 0 18px 32px rgba(15, 23, 42, 0.14);
@@ -584,6 +596,7 @@
   .cardgame .game-role-badge { background: linear-gradient(135deg, #2563eb, #9333ea); }
   .calcone .game-role-badge { background: linear-gradient(135deg, #0284c7, #6366f1); }
   .lockermemo .game-role-badge { background: linear-gradient(135deg, #0284c7, #0f172a); }
+  .snapkit .game-role-badge { background: linear-gradient(135deg, #0284c7, #10b981); }
   .create .game-role-badge { background: linear-gradient(135deg, #475569, #1e293b); }
 
   .game-title {
@@ -631,6 +644,7 @@
   .cardgame .game-points li::before { color: #4f46e5; }
   .calcone .game-points li::before { color: #4f46e5; }
   .lockermemo .game-points li::before { color: #0284c7; }
+  .snapkit .game-points li::before { color: #10b981; }
   .create .game-points li::before { color: #64748b; }
 
   .btn-official-site {
@@ -719,6 +733,11 @@
     background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
     border-color: #075985;
     box-shadow: 0 5px 0 #075985;
+  }
+  .snapkit .btn-official-site {
+    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    border-color: #065f46;
+    box-shadow: 0 5px 0 #065f46;
   }
   .btn-official-site.locked-btn {
     background: linear-gradient(180deg, #64748b 0%, #475569 100%);
@@ -1615,6 +1634,28 @@
         </div>
         <button type="button" class="btn-official-site" onclick="openGameOfficialSite('lockermemo')">
           <span>📖 LOCKER MEMO 公式サイトを見る ➔</span>
+        </button>
+      </article>
+
+      <!-- SNAP KIT -->
+      <article id="card-snapkit" class="game-card snapkit">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon-frame"><img id="snapKitCardIcon" alt="SNAP KIT"></div>
+            <div>
+              <span class="game-role-badge">4in1 万能スナップツール</span>
+              <h3 class="game-title">SNAP KIT</h3>
+              <p class="game-catch">画像加工・音声抽出・QR生成・1タップコピー</p>
+            </div>
+          </div>
+          <ul class="game-points" style="margin-top:16px;">
+            <li>画像加工＆動画からの音声抽出（WAV変換）がブラウザ内完結</li>
+            <li>QRコード生成＆よく使う文のワンタップコピー＋引き継ぎ対応</li>
+            <li>外部通信ゼロ（connect-src &apos;none&apos;）・広告ゼロ・PWA対応！</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-official-site" onclick="openGameOfficialSite('snapkit')">
+          <span>📖 SNAP KIT 公式サイトを見る ➔</span>
         </button>
       </article>
     </div>
@@ -3093,6 +3134,64 @@ function createCardGameIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* ⚡ SNAP KIT アイコン生成（icon.html 案B準拠） */
+function createSnapKitIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0.0, '#0ea5e9'); bgGrad.addColorStop(0.55, '#0284c7'); bgGrad.addColorStop(1.0, '#10b981');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+  ctx.lineWidth = 28; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const m = 160, len = 110;
+  [[m, m + len, m, m, m + len, m], [W - m - len, m, W - m, m, W - m, m + len],
+   [m, H - m - len, m, H - m, m + len, H - m], [W - m - len, H - m, W - m, H - m, W - m, H - m - len]].forEach(pts => {
+    ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); ctx.lineTo(pts[2], pts[3]); ctx.lineTo(pts[4], pts[5]); ctx.stroke();
+  });
+
+  ctx.beginPath(); ctx.roundRect(242, 242, 540, 540, 68);
+  ctx.fillStyle = '#ffffff'; ctx.fill();
+
+  [[300, 300], [564, 300], [300, 564]].forEach(([fx, fy]) => {
+    ctx.beginPath(); ctx.roundRect(fx, fy, 160, 160, 28);
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 26; ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(fx + 46, fy + 46, 68, 68, 14);
+    ctx.fillStyle = '#0284c7'; ctx.fill();
+  });
+
+  // QRデータドット（写真と同じグリーン＆ネイビー配置）
+  const dots = [
+    [486, 300, '#10b981'], [486, 366, '#0f172a'],
+    [552, 486, '#0f172a'], [618, 486, '#10b981'], [684, 486, '#0f172a'],
+    [486, 552, '#0f172a'], [618, 552, '#10b981'],
+    [486, 618, '#10b981'], [552, 618, '#0f172a'], [684, 618, '#0f172a'],
+    [486, 684, '#0f172a']
+  ];
+  dots.forEach(([dx, dy, col]) => {
+    ctx.beginPath(); ctx.roundRect(dx, dy, 48, 48, 12);
+    ctx.fillStyle = col; ctx.fill();
+  });
+
+  ctx.beginPath(); ctx.arc(765, 765, 118, 0, Math.PI * 2);
+  ctx.fillStyle = '#f59e0b'; ctx.fill();
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 14; ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(780, 695); ctx.lineTo(725, 772); ctx.lineTo(766, 772);
+  ctx.lineTo(748, 835); ctx.lineTo(808, 756); ctx.lineTo(766, 756); ctx.closePath();
+  ctx.fillStyle = '#ffffff'; ctx.fill();
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* ============================================================================
    2. 公式サイト遷移＆ニュース絞り込み
 ============================================================================ */
@@ -3191,6 +3290,13 @@ const OFFICIAL_SITE_INFO = {
     ready: true,
     localUrl: '../LOCKER MEMO/intro.html',
     webUrl: 'https://bio-labo.github.io/LOCKER-MEMO/intro.html'
+  },
+  snapkit: {
+    emoji: '⚡',
+    title: 'SNAP KIT 公式サイト',
+    ready: true,
+    localUrl: '../SNAP KIT/intro.html',
+    webUrl: 'https://bio-labo.github.io/snap-kit/intro.html'
   }
 };
 
@@ -3200,6 +3306,10 @@ function openCalcOneApp() {
 
 function openLockerMemoApp() {
   window.location.href = isLocalEnv() ? '../LOCKER MEMO/index.html' : 'https://bio-labo.github.io/LOCKER-MEMO/';
+}
+
+function openSnapKitApp() {
+  window.location.href = isLocalEnv() ? '../SNAP KIT/index.html' : 'https://bio-labo.github.io/snap-kit/';
 }
 
 function openGameOfficialSite(key) {
@@ -3272,6 +3382,14 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('cardCreateIcon').src = createUrl;
   document.getElementById('calcOneCardIcon').src = createCalcOneIconDataUrl();
   document.getElementById('lockerMemoCardIcon').src = createLockerMemoIconDataUrl();
+  const snapKitEl = document.getElementById('snapKitCardIcon');
+  snapKitEl.onerror = function() {
+    this.onerror = null;
+    this.src = createSnapKitIconDataUrl();
+  };
+  snapKitEl.src = isLocalEnv()
+    ? '../SNAP KIT/snap-kit-icon-B-1024x1024.png'
+    : 'https://bio-labo.github.io/snap-kit/snap-kit-icon-B-1024x1024.png';
 
   startHeroOrbit();
 });
