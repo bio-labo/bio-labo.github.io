@@ -479,13 +479,9 @@
     border-color: #10b981;
     box-shadow: 0 8px 0 #047857, 0 18px 32px rgba(16, 185, 129, 0.18);
   }
-  @media (min-width: 821px) {
-    #card-snapkit {
-      grid-column: 1 / -1;
-      max-width: 548px;
-      width: 100%;
-      margin: 0 auto;
-    }
+  .game-card.colorlab {
+    border-color: #8b5cf6;
+    box-shadow: 0 8px 0 #5b21b6, 0 18px 32px rgba(124, 58, 237, 0.18);
   }
   .game-card.create {
     border-color: #64748b;
@@ -597,6 +593,7 @@
   .calcone .game-role-badge { background: linear-gradient(135deg, #0284c7, #6366f1); }
   .lockermemo .game-role-badge { background: linear-gradient(135deg, #0284c7, #0f172a); }
   .snapkit .game-role-badge { background: linear-gradient(135deg, #0284c7, #10b981); }
+  .colorlab .game-role-badge { background: linear-gradient(135deg, #7c3aed, #ec4899); }
   .create .game-role-badge { background: linear-gradient(135deg, #475569, #1e293b); }
 
   .game-title {
@@ -738,6 +735,11 @@
     background: linear-gradient(180deg, #34d399 0%, #059669 100%);
     border-color: #065f46;
     box-shadow: 0 5px 0 #065f46;
+  }
+  .colorlab .btn-official-site {
+    background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+    border-color: #4c1d95;
+    box-shadow: 0 5px 0 #4c1d95;
   }
   .btn-official-site.locked-btn {
     background: linear-gradient(180deg, #64748b 0%, #475569 100%);
@@ -1656,6 +1658,28 @@
         </div>
         <button type="button" class="btn-official-site" onclick="openGameOfficialSite('snapkit')">
           <span>📖 SNAP KIT 公式サイトを見る ➔</span>
+        </button>
+      </article>
+
+      <!-- COLOR LAB -->
+      <article id="card-colorlab" class="game-card colorlab">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon-frame"><img id="colorLabCardIcon" alt="COLOR LAB"></div>
+            <div>
+              <span class="game-role-badge">4in1 カラー万能ツール</span>
+              <h3 class="game-title">COLOR LAB</h3>
+              <p class="game-catch">色取り・配色・見やすさ・カラー保存</p>
+            </div>
+          </div>
+          <ul class="game-points" style="margin-top:16px;">
+            <li>画像からスポイト取得＆よく使う代表5色を自動抽出</li>
+            <li>相性の良い配色生成＆WCAG基準の見やすさ判定</li>
+            <li>外部通信ゼロ（connect-src &apos;none&apos;）・広告ゼロ・PWA対応！</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-official-site" onclick="openGameOfficialSite('colorlab')">
+          <span>📖 COLOR LAB 公式サイトを見る ➔</span>
         </button>
       </article>
     </div>
@@ -3192,6 +3216,117 @@ function createSnapKitIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* 🎨 COLOR LAB アイコン生成（12色カラーホイール＋スポイト フォールバック） */
+function createColorLabIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#f3f4ff');
+  bg.addColorStop(0.55, '#f8fafc');
+  bg.addColorStop(1, '#fdf2f8');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const cx = 512, cy = 512;
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.14)';
+  ctx.shadowBlur = 28;
+  ctx.shadowOffsetY = 10;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 368, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.restore();
+
+  const colors = [
+    '#ef4444', '#f97316', '#f59e0b', '#eab308',
+    '#84cc16', '#10b981', '#06b6d4', '#0ea5e9',
+    '#3b82f6', '#6366f1', '#8b5cf6', '#ec4899'
+  ];
+  const step = (Math.PI * 2) / 12;
+  const startOffset = -Math.PI / 2;
+  colors.forEach((col, i) => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, 344, startOffset + i * step, startOffset + (i + 1) * step + 0.004);
+    ctx.closePath();
+    ctx.fillStyle = col;
+    ctx.fill();
+  });
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, 174, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(Math.PI / 4);
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.18)';
+  ctx.shadowBlur = 16;
+  ctx.shadowOffsetY = 6;
+
+  ctx.beginPath();
+  ctx.moveTo(-26, -34);
+  ctx.lineTo(26, -34);
+  ctx.lineTo(26, 98);
+  ctx.lineTo(0, 168);
+  ctx.lineTo(-26, 98);
+  ctx.closePath();
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  ctx.save();
+  ctx.shadowColor = 'transparent';
+  ctx.beginPath();
+  ctx.moveTo(-18, 44);
+  ctx.lineTo(18, 44);
+  ctx.lineTo(18, 96);
+  ctx.lineTo(0, 146);
+  ctx.lineTo(-18, 96);
+  ctx.closePath();
+  ctx.fillStyle = '#0ea5e9';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.roundRect(-52, -62, 104, 34, 17);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fill();
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = '#1e293b';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.roundRect(-42, -162, 84, 104, 42);
+  ctx.fillStyle = '#7c3aed';
+  ctx.fill();
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = '#1e293b';
+  ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.arc(366, 658, 28, 0, Math.PI * 2);
+  ctx.fillStyle = '#ec4899';
+  ctx.fill();
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* ============================================================================
    2. 公式サイト遷移＆ニュース絞り込み
 ============================================================================ */
@@ -3297,6 +3432,13 @@ const OFFICIAL_SITE_INFO = {
     ready: true,
     localUrl: '../SNAP KIT/intro.html',
     webUrl: 'https://bio-labo.github.io/snap-kit/intro.html'
+  },
+  colorlab: {
+    emoji: '🎨',
+    title: 'COLOR LAB 公式サイト',
+    ready: true,
+    localUrl: '../COLOR LAB/intro.html',
+    webUrl: 'https://bio-labo.github.io/color-lab/intro.html'
   }
 };
 
@@ -3310,6 +3452,10 @@ function openLockerMemoApp() {
 
 function openSnapKitApp() {
   window.location.href = isLocalEnv() ? '../SNAP KIT/index.html' : 'https://bio-labo.github.io/snap-kit/';
+}
+
+function openColorLabApp() {
+  window.location.href = isLocalEnv() ? '../COLOR LAB/index.html' : 'https://bio-labo.github.io/color-lab/';
 }
 
 function openGameOfficialSite(key) {
@@ -3390,6 +3536,15 @@ window.addEventListener('DOMContentLoaded', () => {
   snapKitEl.src = isLocalEnv()
     ? '../SNAP KIT/snap-kit-icon-B-1024x1024.png'
     : 'https://bio-labo.github.io/snap-kit/snap-kit-icon-B-1024x1024.png';
+
+  const colorLabEl = document.getElementById('colorLabCardIcon');
+  colorLabEl.onerror = function() {
+    this.onerror = null;
+    this.src = createColorLabIconDataUrl();
+  };
+  colorLabEl.src = isLocalEnv()
+    ? '../COLOR LAB/color-lab-icon-1024x1024.png'
+    : 'https://bio-labo.github.io/color-lab/color-lab-icon-1024x1024.png';
 
   startHeroOrbit();
 });
