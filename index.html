@@ -483,6 +483,18 @@
     border-color: #8b5cf6;
     box-shadow: 0 8px 0 #5b21b6, 0 18px 32px rgba(124, 58, 237, 0.18);
   }
+  .game-card.wordkit {
+    border-color: #0ea5e9;
+    box-shadow: 0 8px 0 #0369a1, 0 18px 32px rgba(14, 165, 233, 0.18);
+  }
+  @media (min-width: 821px) {
+    #card-wordkit {
+      grid-column: 1 / -1;
+      max-width: 548px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
   .game-card.create {
     border-color: #64748b;
     box-shadow: 0 8px 0 #334155, 0 18px 32px rgba(15, 23, 42, 0.14);
@@ -594,6 +606,7 @@
   .lockermemo .game-role-badge { background: linear-gradient(135deg, #0284c7, #0f172a); }
   .snapkit .game-role-badge { background: linear-gradient(135deg, #0284c7, #10b981); }
   .colorlab .game-role-badge { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+  .wordkit .game-role-badge { background: linear-gradient(135deg, #0284c7, #0d9488); }
   .create .game-role-badge { background: linear-gradient(135deg, #475569, #1e293b); }
 
   .game-title {
@@ -740,6 +753,11 @@
     background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
     border-color: #4c1d95;
     box-shadow: 0 5px 0 #4c1d95;
+  }
+  .wordkit .btn-official-site {
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    border-color: #075985;
+    box-shadow: 0 5px 0 #075985;
   }
   .btn-official-site.locked-btn {
     background: linear-gradient(180deg, #64748b 0%, #475569 100%);
@@ -1680,6 +1698,28 @@
         </div>
         <button type="button" class="btn-official-site" onclick="openGameOfficialSite('colorlab')">
           <span>📖 COLOR LAB 公式サイトを見る ➔</span>
+        </button>
+      </article>
+
+      <!-- WORD KIT -->
+      <article id="card-wordkit" class="game-card wordkit">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon-frame"><img id="wordKitCardIcon" alt="WORD KIT"></div>
+            <div>
+              <span class="game-role-badge">文章点検＆スピーチ秒数ツール</span>
+              <h3 class="game-title">WORD KIT</h3>
+              <p class="game-catch">文章自動点検・読み上げ秒数・音声確認</p>
+            </div>
+          </div>
+          <ul class="game-points" style="margin-top:16px;">
+            <li>一文の長さ・重複表現・ら抜き・文末連続・漢字率を自動点検</li>
+            <li>速度別スピーチ秒数＆目標時間との差をリアルタイム計算</li>
+            <li>外部通信ゼロ（connect-src &apos;none&apos;）・広告ゼロ・PWA対応！</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-official-site" onclick="openGameOfficialSite('wordkit')">
+          <span>📖 WORD KIT 公式サイトを見る ➔</span>
         </button>
       </article>
     </div>
@@ -3327,6 +3367,93 @@ function createColorLabIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* 📝 WORD KIT アイコン生成（word-kit-icon-A-1024x1024.png 準拠フォールバック） */
+function createWordKitIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0.0, '#0ea5e9');
+  bg.addColorStop(0.55, '#0284c7');
+  bg.addColorStop(1.0, '#059669');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 用紙カード
+  ctx.save();
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.24)';
+  ctx.shadowBlur = 32;
+  ctx.shadowOffsetY = 12;
+  ctx.beginPath();
+  ctx.roundRect(184, 162, 546, 680, 64);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.restore();
+
+  // 上部ブルー帯
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(184, 162, 546, 680, 64);
+  ctx.clip();
+  const hdrGrad = ctx.createLinearGradient(184, 162, 730, 290);
+  hdrGrad.addColorStop(0, '#38bdf8');
+  hdrGrad.addColorStop(1, '#0284c7');
+  ctx.fillStyle = hdrGrad;
+  ctx.fillRect(184, 162, 546, 134);
+  ctx.restore();
+
+  // 文章ライン
+  const lines = [
+    { y: 356, w: 388, col: '#94a3b8' },
+    { y: 436, w: 326, col: '#0ea5e9' },
+    { y: 516, w: 406, col: '#94a3b8' },
+    { y: 596, w: 286, col: '#f59e0b' },
+    { y: 676, w: 236, col: '#94a3b8' }
+  ];
+  lines.forEach(l => {
+    ctx.beginPath();
+    ctx.roundRect(254, l.y, l.w, 28, 14);
+    ctx.fillStyle = l.col;
+    ctx.fill();
+  });
+
+  // 右下緑チェックバッジ
+  ctx.save();
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.24)';
+  ctx.shadowBlur = 22;
+  ctx.shadowOffsetY = 8;
+  ctx.beginPath();
+  ctx.arc(718, 702, 134, 0, Math.PI * 2);
+  ctx.fillStyle = '#10b981';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.arc(718, 702, 134, 0, Math.PI * 2);
+  ctx.lineWidth = 18;
+  ctx.strokeStyle = '#ffffff';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(662, 704);
+  ctx.lineTo(702, 744);
+  ctx.lineTo(778, 662);
+  ctx.lineWidth = 28;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#ffffff';
+  ctx.stroke();
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* ============================================================================
    2. 公式サイト遷移＆ニュース絞り込み
 ============================================================================ */
@@ -3439,6 +3566,13 @@ const OFFICIAL_SITE_INFO = {
     ready: true,
     localUrl: '../COLOR LAB/intro.html',
     webUrl: 'https://bio-labo.github.io/color-lab/intro.html'
+  },
+  wordkit: {
+    emoji: '📝',
+    title: 'WORD KIT 公式サイト',
+    ready: true,
+    localUrl: '../WORD KIT/intro.html',
+    webUrl: 'https://bio-labo.github.io/word-kit/intro.html'
   }
 };
 
@@ -3545,6 +3679,15 @@ window.addEventListener('DOMContentLoaded', () => {
   colorLabEl.src = isLocalEnv()
     ? '../COLOR LAB/color-lab-icon-1024x1024.png'
     : 'https://bio-labo.github.io/color-lab/color-lab-icon-1024x1024.png';
+
+  const wordKitEl = document.getElementById('wordKitCardIcon');
+  wordKitEl.onerror = function() {
+    this.onerror = null;
+    this.src = createWordKitIconDataUrl();
+  };
+  wordKitEl.src = isLocalEnv()
+    ? '../WORD KIT/word-kit-icon-A-1024x1024.png'
+    : 'https://bio-labo.github.io/word-kit/word-kit-icon-A-1024x1024.png';
 
   startHeroOrbit();
 });
