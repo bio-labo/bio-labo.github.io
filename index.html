@@ -487,13 +487,9 @@
     border-color: #0ea5e9;
     box-shadow: 0 8px 0 #0369a1, 0 18px 32px rgba(14, 165, 233, 0.18);
   }
-  @media (min-width: 821px) {
-    #card-wordkit {
-      grid-column: 1 / -1;
-      max-width: 548px;
-      width: 100%;
-      margin: 0 auto;
-    }
+  .game-card.pastekit {
+    border-color: #0d9488;
+    box-shadow: 0 8px 0 #0f766e, 0 18px 32px rgba(13, 148, 136, 0.18);
   }
   .game-card.create {
     border-color: #64748b;
@@ -607,6 +603,7 @@
   .snapkit .game-role-badge { background: linear-gradient(135deg, #0284c7, #10b981); }
   .colorlab .game-role-badge { background: linear-gradient(135deg, #7c3aed, #ec4899); }
   .wordkit .game-role-badge { background: linear-gradient(135deg, #0284c7, #0d9488); }
+  .pastekit .game-role-badge { background: linear-gradient(135deg, #0d9488, #0284c7, #4f46e5); }
   .create .game-role-badge { background: linear-gradient(135deg, #475569, #1e293b); }
 
   .game-title {
@@ -758,6 +755,11 @@
     background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
     border-color: #075985;
     box-shadow: 0 5px 0 #075985;
+  }
+  .pastekit .btn-official-site {
+    background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%);
+    border-color: #0f766e;
+    box-shadow: 0 5px 0 #0f766e;
   }
   .btn-official-site.locked-btn {
     background: linear-gradient(180deg, #64748b 0%, #475569 100%);
@@ -1720,6 +1722,28 @@
         </div>
         <button type="button" class="btn-official-site" onclick="openGameOfficialSite('wordkit')">
           <span>📖 WORD KIT 公式サイトを見る ➔</span>
+        </button>
+      </article>
+
+      <!-- PASTE KIT -->
+      <article id="card-pastekit" class="game-card pastekit">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon-frame"><img id="pasteKitCardIcon" alt="PASTE KIT"></div>
+            <div>
+              <span class="game-role-badge">HTML即表示＆プレイビューアー</span>
+              <h3 class="game-title">PASTE KIT</h3>
+              <p class="game-catch">HTML貼るだけ表示・全画面プレイ・安全実行</p>
+            </div>
+          </div>
+          <ul class="game-points" style="margin-top:16px;">
+            <li>HTMLコードを貼るだけでiPhoneでもそのまま全画面表示＆プレイ</li>
+            <li>「安全モード」と「保存ありモード（自作HTML用）」を切替可能</li>
+            <li>.htmlファイル読込・前回自動復元・サンプルゲーム内蔵・広告ゼロ！</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-official-site" onclick="openGameOfficialSite('pastekit')">
+          <span>📖 PASTE KIT 公式サイトを見る ➔</span>
         </button>
       </article>
     </div>
@@ -3454,6 +3478,89 @@ function createWordKitIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* ▶ PASTE KIT アイコン生成（paste-kit-icon-1024x1024.png 準拠フォールバック） */
+function createPasteKitIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0.0, '#10b981');
+  bg.addColorStop(0.45, '#0ea5e9');
+  bg.addColorStop(1.0, '#4f46e5');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.25)';
+  ctx.shadowBlur = 36;
+  ctx.shadowOffsetY = 14;
+  ctx.beginPath();
+  ctx.roundRect(162, 192, 700, 640, 74);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(162, 192, 700, 640, 74);
+  ctx.clip();
+  const barGrad = ctx.createLinearGradient(162, 192, 862, 322);
+  barGrad.addColorStop(0, '#0284c7');
+  barGrad.addColorStop(1, '#0d9488');
+  ctx.fillStyle = barGrad;
+  ctx.fillRect(162, 192, 700, 130);
+  ctx.restore();
+
+  [['#fb7185', 238], ['#fde047', 288], ['#4ade80', 338]].forEach(([col, dx]) => {
+    ctx.beginPath();
+    ctx.arc(dx, 256, 17, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.fill();
+  });
+
+  ctx.fillStyle = '#e0f2fe';
+  ctx.font = '900 44px ui-monospace, monospace';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('</>', 808, 258);
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(245, 158, 11, 0.35)';
+  ctx.shadowBlur = 24;
+  ctx.shadowOffsetY = 8;
+  ctx.beginPath();
+  ctx.arc(512, 566, 148, 0, Math.PI * 2);
+  const playGrad = ctx.createLinearGradient(400, 440, 620, 680);
+  playGrad.addColorStop(0, '#fbbf24');
+  playGrad.addColorStop(1, '#d97706');
+  ctx.fillStyle = playGrad;
+  ctx.fill();
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.arc(512, 566, 148, 0, Math.PI * 2);
+  ctx.lineWidth = 12;
+  ctx.strokeStyle = '#fef08a';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(476, 502);
+  ctx.lineTo(582, 566);
+  ctx.lineTo(476, 630);
+  ctx.closePath();
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* ============================================================================
    2. 公式サイト遷移＆ニュース絞り込み
 ============================================================================ */
@@ -3573,6 +3680,13 @@ const OFFICIAL_SITE_INFO = {
     ready: true,
     localUrl: '../WORD KIT/intro.html',
     webUrl: 'https://bio-labo.github.io/word-kit/intro.html'
+  },
+  pastekit: {
+    emoji: '▶',
+    title: 'PASTE KIT 公式サイト',
+    ready: true,
+    localUrl: '../PASTE KIT/intro.html',
+    webUrl: 'https://bio-labo.github.io/paste-kit/intro.html'
   }
 };
 
@@ -3688,6 +3802,15 @@ window.addEventListener('DOMContentLoaded', () => {
   wordKitEl.src = isLocalEnv()
     ? '../WORD KIT/word-kit-icon-A-1024x1024.png'
     : 'https://bio-labo.github.io/word-kit/word-kit-icon-A-1024x1024.png';
+
+  const pasteKitEl = document.getElementById('pasteKitCardIcon');
+  pasteKitEl.onerror = function() {
+    this.onerror = null;
+    this.src = createPasteKitIconDataUrl();
+  };
+  pasteKitEl.src = isLocalEnv()
+    ? '../PASTE KIT/paste-kit-icon-1024x1024.png'
+    : 'https://bio-labo.github.io/paste-kit/paste-kit-icon-1024x1024.png';
 
   startHeroOrbit();
 });
