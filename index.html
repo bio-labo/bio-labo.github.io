@@ -491,6 +491,18 @@
     border-color: #0d9488;
     box-shadow: 0 8px 0 #0f766e, 0 18px 32px rgba(13, 148, 136, 0.18);
   }
+  .game-card.cutkit {
+    border-color: #10b981;
+    box-shadow: 0 8px 0 #047857, 0 18px 32px rgba(16, 185, 129, 0.18);
+  }
+  @media (min-width: 821px) {
+    #card-cutkit {
+      grid-column: 1 / -1;
+      max-width: 548px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
   .game-card.create {
     border-color: #64748b;
     box-shadow: 0 8px 0 #334155, 0 18px 32px rgba(15, 23, 42, 0.14);
@@ -604,6 +616,7 @@
   .colorlab .game-role-badge { background: linear-gradient(135deg, #7c3aed, #ec4899); }
   .wordkit .game-role-badge { background: linear-gradient(135deg, #0284c7, #0d9488); }
   .pastekit .game-role-badge { background: linear-gradient(135deg, #0d9488, #0284c7, #4f46e5); }
+  .cutkit .game-role-badge { background: linear-gradient(135deg, #0ea5e9, #0d9488); }
   .create .game-role-badge { background: linear-gradient(135deg, #475569, #1e293b); }
 
   .game-title {
@@ -760,6 +773,11 @@
     background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%);
     border-color: #0f766e;
     box-shadow: 0 5px 0 #0f766e;
+  }
+  .cutkit .btn-official-site {
+    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    border-color: #065f46;
+    box-shadow: 0 5px 0 #065f46;
   }
   .btn-official-site.locked-btn {
     background: linear-gradient(180deg, #64748b 0%, #475569 100%);
@@ -1744,6 +1762,28 @@
         </div>
         <button type="button" class="btn-official-site" onclick="openGameOfficialSite('pastekit')">
           <span>📖 PASTE KIT 公式サイトを見る ➔</span>
+        </button>
+      </article>
+
+      <!-- CUT KIT -->
+      <article id="card-cutkit" class="game-card cutkit">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon-frame"><img id="cutKitCardIcon" alt="CUT KIT"></div>
+            <div>
+              <span class="game-role-badge">背景透過・切り抜き専用ツール</span>
+              <h3 class="game-title">CUT KIT</h3>
+              <p class="game-catch">AI自動切り抜き・保護ブラシ・透過PNG保存</p>
+            </div>
+          </div>
+          <ul class="game-points" style="margin-top:16px;">
+            <li>AI自動透過（2精度）＆「保護ブラシ」で残したい色が消えない</li>
+            <li>隣接透過・同色透過・消しゴム・フチなじませ・余白自動トリミング</li>
+            <li>スロー・ロジカ連携対応＆広告ゼロ・完全無料・PWA対応！</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-official-site" onclick="openGameOfficialSite('cutkit')">
+          <span>📖 CUT KIT 公式サイトを見る ➔</span>
         </button>
       </article>
     </div>
@@ -3561,6 +3601,193 @@ function createPasteKitIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* ✂️ CUT KIT アイコン生成（cut-kit-icon-1024x1024.png 準拠フォールバック） */
+function createCutKitIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0.0, '#22a6df');
+  bg.addColorStop(0.55, '#0d9488');
+  bg.addColorStop(1.0, '#047857');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+  for (let y = 52; y < H; y += 84) {
+    for (let x = 52; x < W; x += 84) {
+      ctx.beginPath();
+      ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  ctx.save();
+  ctx.translate(474, 496);
+  ctx.rotate(-0.07);
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.25)';
+  ctx.shadowBlur = 34;
+  ctx.shadowOffsetY = 12;
+  ctx.beginPath();
+  ctx.roundRect(-298, -298, 596, 596, 82);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(474, 496);
+  ctx.rotate(-0.07);
+  ctx.beginPath();
+  ctx.roundRect(-252, -252, 504, 504, 52);
+  ctx.clip();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, -252, 252, 504);
+  ctx.fillStyle = '#dbeafe';
+  for (let y = -252; y < 252; y += 44) {
+    for (let x = 0; x < 252; x += 44) {
+      if (((Math.floor(x / 44) + Math.floor((y + 252) / 44)) % 2) === 0) {
+        ctx.fillRect(x, y, 44, 44);
+      }
+    }
+  }
+
+  const skyGrad = ctx.createLinearGradient(-252, -252, -252, 252);
+  skyGrad.addColorStop(0, '#93c5fd');
+  skyGrad.addColorStop(1, '#e0f2fe');
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(-252, -252, 252, 504);
+
+  ctx.beginPath();
+  ctx.arc(-146, -138, 32, 0, Math.PI * 2);
+  ctx.fillStyle = '#facc15';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(-118, 286, 178, Math.PI, 0);
+  ctx.fillStyle = '#34d399';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(-28, 310, 170, Math.PI, 0);
+  ctx.fillStyle = '#10b981';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.setLineDash([16, 14]);
+  ctx.moveTo(0, -248);
+  ctx.lineTo(0, 248);
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = '#ffffff';
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.save();
+  ctx.translate(0, 6);
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.22)';
+  ctx.shadowBlur = 20;
+  ctx.shadowOffsetY = 8;
+  ctx.beginPath();
+  const outer = 166, inner = 88;
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? outer : inner;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  ctx.closePath();
+  const starGrad = ctx.createLinearGradient(0, -160, 0, 160);
+  starGrad.addColorStop(0, '#fef08a');
+  starGrad.addColorStop(1, '#f59e0b');
+  ctx.fillStyle = starGrad;
+  ctx.fill();
+  ctx.lineWidth = 24;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#f59e0b';
+  ctx.stroke();
+  ctx.fill();
+
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = '#78350f';
+  ctx.beginPath(); ctx.arc(-30, -8, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(30, -8, 10, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fb7185';
+  ctx.beginPath(); ctx.ellipse(-46, 10, 12, 7, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(46, 10, 12, 7, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0, 6, 14, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.lineWidth = 7;
+  ctx.strokeStyle = '#78350f';
+  ctx.lineCap = 'round';
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(716, 650);
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.24)';
+  ctx.shadowBlur = 20;
+  ctx.shadowOffsetY = 8;
+
+  ctx.save();
+  ctx.rotate(-0.58);
+  ctx.beginPath();
+  ctx.roundRect(-22, -175, 44, 210, 22);
+  ctx.fillStyle = '#f1f5f9';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.rotate(-0.18);
+  ctx.beginPath();
+  ctx.roundRect(-22, -180, 44, 215, 22);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.rotate(-0.58);
+  ctx.beginPath();
+  ctx.roundRect(-16, 20, 32, 95, 16);
+  ctx.fillStyle = '#e11d48';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(0, 148, 48, 62, 0, 0, Math.PI * 2);
+  ctx.lineWidth = 26;
+  ctx.strokeStyle = '#e11d48';
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.save();
+  ctx.rotate(-0.18);
+  ctx.beginPath();
+  ctx.roundRect(-16, 20, 32, 95, 16);
+  ctx.fillStyle = '#fb7185';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(26, 144, 48, 62, 0.3, 0, Math.PI * 2);
+  ctx.lineWidth = 26;
+  ctx.strokeStyle = '#f43f5e';
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 16, 0, Math.PI * 2);
+  ctx.fillStyle = '#fbbf24';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* ============================================================================
    2. 公式サイト遷移＆ニュース絞り込み
 ============================================================================ */
@@ -3687,6 +3914,13 @@ const OFFICIAL_SITE_INFO = {
     ready: true,
     localUrl: '../PASTE KIT/intro.html',
     webUrl: 'https://bio-labo.github.io/paste-kit/intro.html'
+  },
+  cutkit: {
+    emoji: '✂️',
+    title: 'CUT KIT 公式サイト',
+    ready: true,
+    localUrl: '../CUT KIT/intro.html',
+    webUrl: 'https://bio-labo.github.io/cut-kit/intro.html'
   }
 };
 
@@ -3811,6 +4045,15 @@ window.addEventListener('DOMContentLoaded', () => {
   pasteKitEl.src = isLocalEnv()
     ? '../PASTE KIT/paste-kit-icon-1024x1024.png'
     : 'https://bio-labo.github.io/paste-kit/paste-kit-icon-1024x1024.png';
+
+  const cutKitEl = document.getElementById('cutKitCardIcon');
+  cutKitEl.onerror = function() {
+    this.onerror = null;
+    this.src = createCutKitIconDataUrl();
+  };
+  cutKitEl.src = isLocalEnv()
+    ? '../CUT KIT/cut-kit-icon-1024x1024.png'
+    : 'https://bio-labo.github.io/cut-kit/cut-kit-icon-1024x1024.png';
 
   startHeroOrbit();
 });
