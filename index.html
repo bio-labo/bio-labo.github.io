@@ -496,12 +496,17 @@
     box-shadow: 0 8px 0 #047857, 0 18px 32px rgba(16, 185, 129, 0.18);
   }
   @media (min-width: 821px) {
-    #card-cutkit {
+    #card-cutkit,
+    #card-isla {
       grid-column: 1 / -1;
       max-width: 548px;
       width: 100%;
       margin: 0 auto;
     }
+  }
+  .game-card.isla {
+    border-color: #14b8a6;
+    box-shadow: 0 8px 0 #0f766e, 0 18px 32px rgba(20, 184, 166, 0.20);
   }
   .game-card.create {
     border-color: #64748b;
@@ -617,6 +622,7 @@
   .wordkit .game-role-badge { background: linear-gradient(135deg, #0284c7, #0d9488); }
   .pastekit .game-role-badge { background: linear-gradient(135deg, #0d9488, #0284c7, #4f46e5); }
   .cutkit .game-role-badge { background: linear-gradient(135deg, #0ea5e9, #0d9488); }
+  .isla .game-role-badge { background: linear-gradient(135deg, #0ea5e9, #1f8f86); }
   .create .game-role-badge { background: linear-gradient(135deg, #475569, #1e293b); }
 
   .game-title {
@@ -778,6 +784,11 @@
     background: linear-gradient(180deg, #34d399 0%, #059669 100%);
     border-color: #065f46;
     box-shadow: 0 5px 0 #065f46;
+  }
+  .isla .btn-official-site {
+    background: linear-gradient(180deg, #fb923c 0%, #e9775b 100%);
+    border-color: #9a3412;
+    box-shadow: 0 5px 0 #9a3412;
   }
   .btn-official-site.locked-btn {
     background: linear-gradient(180deg, #64748b 0%, #475569 100%);
@@ -1784,6 +1795,39 @@
         </div>
         <button type="button" class="btn-official-site" onclick="openGameOfficialSite('cutkit')">
           <span>📖 CUT KIT 公式サイトを見る ➔</span>
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <!-- 🌴 オリジナル・番外編ゲーム -->
+  <section id="original-games" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">ORIGINAL GAMES</span>
+      <h2 class="section-title">🌴 オリジナル・番外編ゲーム</h2>
+      <p class="section-desc">ロジカ・シリーズの世界を飛び出した、完全オリジナルのブラウザゲームも公開中！</p>
+    </div>
+
+    <div class="games-grid">
+      <!-- アイラ (ISLA) -->
+      <article id="card-isla" class="game-card isla">
+        <div>
+          <div class="game-card-top">
+            <div class="game-icon-frame"><img id="islaCardIcon" alt="アイラ (ISLA)"></div>
+            <div>
+              <span class="game-role-badge">のんびり島ぐらしゲーム</span>
+              <h3 class="game-title">アイラ (ISLA)</h3>
+              <p class="game-catch">描いたキャラが、島でくらしだす。</p>
+            </div>
+          </div>
+          <ul class="game-points" style="margin-top:16px;">
+            <li>自分で描いたキャラや画像で島ぐらし！仲間のコロに命令カードで仕事をたのめる</li>
+            <li>家・工場・博物館・船・畑・釣り＆虫とり59種・天気と時間がリアルにめぐる</li>
+            <li>深い海や雲の上まで冒険！インストール不要・広告ゼロ・完全無料</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-official-site" onclick="openGameOfficialSite('isla')">
+          <span>📖 アイラ (ISLA) 公式サイトを見る ➔</span>
         </button>
       </article>
     </div>
@@ -3788,6 +3832,79 @@ function createCutKitIconDataUrl() {
   return c.toDataURL('image/png');
 }
 
+/* 🌴 アイラ (ISLA) アイコン生成（南国島＋ヨット フォールバック） */
+function createIslaIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  clipRoundedIcon(ctx, W, H, R);
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0.0, '#22d3ee');
+  bg.addColorStop(0.5, '#0ea5e9');
+  bg.addColorStop(1.0, '#1d4ed8');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 海プレート
+  ctx.beginPath();
+  ctx.ellipse(512, 700, 390, 150, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#06b6d4';
+  ctx.fill();
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+  ctx.stroke();
+
+  // 砂浜
+  ctx.beginPath();
+  ctx.ellipse(350, 665, 220, 105, -0.05, 0, Math.PI * 2);
+  ctx.fillStyle = '#fde68a';
+  ctx.fill();
+
+  // ヤシの木の幹
+  ctx.beginPath();
+  ctx.moveTo(315, 625);
+  ctx.quadraticCurveTo(325, 470, 415, 360);
+  ctx.lineWidth = 52;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#b45309';
+  ctx.stroke();
+
+  // ヤシの葉
+  [[-120, -30], [-70, -110], [40, -105], [130, -35], [75, 45]].forEach(([dx, dy]) => {
+    ctx.beginPath();
+    ctx.ellipse(420 + dx * 0.65, 345 + dy * 0.65, 115, 42, Math.atan2(dy, dx), 0, Math.PI * 2);
+    ctx.fillStyle = '#22c55e';
+    ctx.fill();
+  });
+
+  // 赤白ヨット
+  ctx.beginPath();
+  ctx.ellipse(700, 610, 115, 48, 0, 0, Math.PI);
+  ctx.fillStyle = '#ef4444';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(695, 585);
+  ctx.lineTo(695, 395);
+  ctx.lineWidth = 16;
+  ctx.strokeStyle = '#f59e0b';
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(704, 405);
+  ctx.lineTo(800, 565);
+  ctx.lineTo(704, 565);
+  ctx.closePath();
+  ctx.fillStyle = '#fef3c7';
+  ctx.fill();
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
 /* ============================================================================
    2. 公式サイト遷移＆ニュース絞り込み
 ============================================================================ */
@@ -3921,6 +4038,13 @@ const OFFICIAL_SITE_INFO = {
     ready: true,
     localUrl: '../CUT KIT/intro.html',
     webUrl: 'https://bio-labo.github.io/cut-kit/intro.html'
+  },
+  isla: {
+    emoji: '🏝️',
+    title: 'アイラ (ISLA) 公式サイト',
+    ready: true,
+    localUrl: '../アイラ/intro.html',
+    webUrl: 'https://bio-labo.github.io/isla/intro.html'
   }
 };
 
@@ -4054,6 +4178,15 @@ window.addEventListener('DOMContentLoaded', () => {
   cutKitEl.src = isLocalEnv()
     ? '../CUT KIT/cut-kit-icon-1024x1024.png'
     : 'https://bio-labo.github.io/cut-kit/cut-kit-icon-1024x1024.png';
+
+  const islaEl = document.getElementById('islaCardIcon');
+  islaEl.onerror = function() {
+    this.onerror = null;
+    this.src = createIslaIconDataUrl();
+  };
+  islaEl.src = isLocalEnv()
+    ? '../アイラ/きらめく南国島と珊瑚帆船.png'
+    : 'https://bio-labo.github.io/isla/きらめく南国島と珊瑚帆船.png';
 
   startHeroOrbit();
 });
